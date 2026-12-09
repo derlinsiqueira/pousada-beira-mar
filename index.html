@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pousada Beira Mar · Bertioga</title>
+<meta name="description" content="Pousada pé na areia na Praia da Enseada, em Bertioga (SP). A menos de 20 metros do mar, com café da manhã, Wi-Fi e estacionamento grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Praia clara e solar: areia de fundo, azul do mar, amarelo da fachada e coral do pôr do sol. */
+:root{
+  --fundo:#FBF7EF; --areia:#F3EADB; --cartao:#FFFFFF; --tinta:#14324A; --suave:#5B6F80; --linha:#E6DCCB;
+  --mar:#1E6FA8; --mar-2:#2BAFC0; --sol:#F2C230; --coral:#EE8250; --verde:#2F7D4F; --zap:#25D366;
+  --f-titulo:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);margin:0;line-height:1.12;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(2.2rem,6vw,3.9rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.01em}
+h3{font-size:1.25rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:76px;scroll-margin-top:72px}
+.rotulo{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mar)}
+.cab{display:flex;flex-direction:column;gap:12px;margin-bottom:34px;max-width:720px}
+.cab p{color:var(--suave);font-size:1.08rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.btn-zap{background:var(--zap);color:#08361C}
+.btn-claro{background:#fff;color:var(--tinta);border-color:var(--linha)}
+.ico-zap{width:20px;height:20px;flex:none}
+.confirmar{background:#FFF3C4;color:#6B5200;border-radius:4px;padding:0 4px;font-size:.86em;font-weight:600;white-space:nowrap}
+
+/* topo */
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(251,247,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:34px;height:34px;flex:none}
+.marca b{font-family:var(--f-titulo);font-size:1.25rem;font-weight:700;line-height:1}
+.marca small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-top:3px}
+.menu{display:flex;gap:22px;font-size:.95rem;font-weight:500}
+.menu a{text-decoration:none;color:var(--suave)}
+.menu a:hover{color:var(--tinta)}
+.topo .btn{padding:10px 18px;font-size:.92rem}
+
+/* abertura */
+.hero{padding-block:44px 64px;background:linear-gradient(180deg,var(--fundo) 0%,var(--areia) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero-texto{display:flex;flex-direction:column;gap:20px}
+.hero h1 em{font-style:italic;color:var(--mar)}
+.hero .sub{font-size:1.15rem;color:var(--suave);max-width:52ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.foto-hero{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:620px;box-shadow:0 30px 60px -30px rgba(20,50,74,.45)}
+.foto-hero img{width:100%;height:100%;object-fit:cover}
+.selo{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px -12px rgba(20,50,74,.4)}
+.selo b{font-family:var(--f-titulo);font-size:1.9rem;color:var(--mar);line-height:1}
+.selo span{font-size:.82rem;color:var(--suave);line-height:1.35}
+.provas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.provas div{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.provas b{font-family:var(--f-titulo);font-size:1.45rem;color:var(--tinta)}
+.provas span{font-size:.85rem;color:var(--suave);line-height:1.4}
+
+/* faixa do mar */
+.onda{display:block;width:100%;height:44px;color:var(--fundo);background:var(--areia)}
+
+/* suítes */
+.suites{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:stretch}
+.suite{background:#fff;border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.suite .img{aspect-ratio:16/10}
+.suite .corpo{padding:22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.lista li{display:flex;gap:8px;align-items:baseline;font-size:.95rem}
+.lista li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mar-2);transform:translateY(-1px)}
+.todas{background:var(--mar);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.todas h3{color:#fff}
+.todas .lista li::before{background:var(--sol)}
+.todas p{color:#D8E8F4;font-size:.95rem}
+
+/* blocos de foto que ainda vão chegar */
+.img{position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:600;font-size:.9rem;background-size:cover;background-position:center}
+.img::after{content:"foto do Instagram aqui";position:absolute;top:12px;right:12px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:999px}
+.img span{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.com-foto{background-color:var(--areia);background-size:cover;background-position:center}
+.com-foto::after{content:none}
+.com-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));border-radius:inherit}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px 6px 0}
+.minis .img{aspect-ratio:4/3;border-radius:10px;font-size:0;padding:0}
+.minis .img::before{content:none}
+.g-sol{background:linear-gradient(180deg,#2C3E6B 0%,#E86F4C 58%,#F5C15A 100%)}
+.g-mar{background:linear-gradient(160deg,#2BAFC0,#1E6FA8)}
+.g-cafe{background:linear-gradient(150deg,#F2C230,#EE8250)}
+.g-lua{background:radial-gradient(circle at 70% 30%,#F4F1D8 0 8%,transparent 9%),linear-gradient(180deg,#0F1F3A,#24406B)}
+.g-jardim{background:linear-gradient(150deg,#5FA36B,#2F7D4F)}
+.g-quarto{background:linear-gradient(150deg,#C9B79A,#8D7458)}
+
+/* experiências */
+.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.exp article{background:#fff;border:1px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.exp .img{aspect-ratio:4/3}
+.exp .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.exp p{color:var(--suave);font-size:.93rem}
+
+/* café */
+.cafe{background:var(--areia)}
+.cafe .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.cafe .img{aspect-ratio:1/1;border-radius:28px}
+.cafe ul{margin:0;padding-left:20px;color:var(--suave);display:flex;flex-direction:column;gap:6px}
+
+.citacao-cafe{margin:0;padding:18px 22px;background:#fff;border-radius:18px;border-left:4px solid var(--coral);box-shadow:0 14px 30px -22px rgba(20,50,74,.45)}
+.citacao-cafe p{font-family:var(--f-titulo);font-size:1.35rem;line-height:1.35;color:var(--tinta)}
+.citacao-cafe footer{margin-top:8px;padding:0;font-size:.85rem;color:var(--suave)}
+.depoimento{margin-top:28px;background:#fff;color:var(--tinta);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;max-width:820px}
+.dep-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dep-topo b{display:block}
+.dep-topo span{font-size:.85rem;color:var(--suave)}
+.dep-topo em{font-style:normal;background:#003B95;color:#fff;font-weight:700;border-radius:8px 8px 8px 0;padding:6px 10px}
+.depoimento p{color:var(--suave)}
+/* localização */
+.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.mapa{border-radius:24px;background:linear-gradient(180deg,#BFE6EC 0 46%,#F3EADB 46% 100%);position:relative;min-height:300px;overflow:hidden;border:1px solid var(--linha)}
+.mapa .ondas{position:absolute;left:0;right:0;top:34%;height:40px;background:repeating-radial-gradient(circle at 20px -10px,transparent 0 18px,rgba(255,255,255,.7) 19px 21px,transparent 22px 40px);opacity:.8}
+.mapa .pino{position:absolute;left:50%;top:58%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.mapa .pino i{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--coral);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.mapa .pino b{background:#fff;padding:6px 12px;border-radius:999px;font-size:.85rem;box-shadow:0 6px 18px -8px rgba(0,0,0,.3)}
+.mapa .praia{position:absolute;left:18px;top:14px;font-family:var(--f-titulo);font-weight:600;color:#155A72;font-size:1.05rem}
+.mapa .dist{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-size:.8rem;font-weight:700;color:var(--mar);background:rgba(255,255,255,.85);padding:2px 10px;border-radius:999px}
+.mapa-google{background:var(--areia);min-height:360px}
+.mapa-google iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.local .info{display:flex;flex-direction:column;gap:14px}
+.linha-info{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:.98rem}
+.linha-info span{color:var(--suave)}
+.linha-info b{text-align:right}
+
+.ape{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.ape-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.ape-cab p{color:var(--suave)}
+.ape-lista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ape-item{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;text-decoration:none;transition:border-color .15s ease,transform .15s ease;min-width:0}
+.ape-item:hover{border-color:var(--mar-2);transform:translateY(-2px)}
+.ape-tempo{display:flex;align-items:baseline;gap:6px;color:var(--mar)}
+.ape-tempo b{font-family:var(--f-titulo);font-size:2.3rem;line-height:1}
+.ape-tempo span{font-weight:600;font-size:.9rem}
+.ico-pe{width:20px;height:20px;align-self:center;color:var(--coral)}
+.ape-txt{display:flex;flex-direction:column;gap:4px}
+.ape-txt h3{font-size:1.08rem}
+.ape-txt p{color:var(--suave);font-size:.88rem;line-height:1.45}
+.ape-txt small{color:var(--mar);font-weight:600;font-size:.8rem;margin-top:2px}
+.ape-fonte{font-size:.8rem;color:var(--suave)}
+@media (max-width:960px){.ape-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ape-lista{grid-template-columns:1fr}.ape-item{flex-direction:row;align-items:flex-start}.ape-tempo{flex-direction:column;align-items:center;gap:0;min-width:56px}}
+/* avaliações */
+.aval{background:var(--tinta);color:#fff}
+.aval .rotulo{color:var(--sol)}
+.aval .cab p{color:#BFD0DD}
+.aval-grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.nota{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.nota .grande{display:flex;align-items:baseline;gap:12px}
+.nota .grande b{font-family:var(--f-titulo);font-size:4.2rem;line-height:1;color:var(--sol)}
+.nota .grande span{font-size:1rem;color:#DCE7EF}
+.nota small{color:#9FB4C4}
+.barras{display:flex;flex-direction:column;gap:12px}
+.barra{display:grid;grid-template-columns:140px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:.95rem}
+.barra .trilho{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.barra .trilho i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mar-2),var(--sol))}
+.barra b{text-align:right;font-variant-numeric:tabular-nums}
+.barra.forte span,.barra.forte b{color:var(--sol);font-weight:700}
+.elogios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.elogios div{border-left:3px solid var(--sol);padding:4px 0 4px 14px;color:#DCE7EF;font-size:.95rem}
+.elogios b{display:block;color:#fff;font-family:var(--f-titulo);font-size:1.1rem;margin-bottom:2px}
+.fonte{font-size:.8rem;color:#9FB4C4;margin-top:18px}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px}
+.galeria .img{border-radius:18px}
+.galeria .alta{grid-row:span 2}
+.galeria .larga{grid-column:span 2}
+.galeria .real{border-radius:18px;overflow:hidden;grid-row:span 2}
+.galeria .real img{width:100%;height:100%;object-fit:cover}
+
+/* informações e perguntas */
+.info-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.info-grade div:last-child:nth-child(3n+1){grid-column:span 3}
+.info-grade div{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.info-grade span{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mar)}
+.info-grade b{font-size:1.05rem}
+.info-grade p{color:var(--suave);font-size:.92rem}
+details{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:0 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--mar)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:var(--suave)}
+
+/* contato */
+.contato{background:linear-gradient(160deg,var(--mar) 0%,#174E78 100%);color:#fff;border-radius:32px;padding:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.contato h2{color:#fff}
+.contato p{color:#D8E8F4}
+.canais{display:flex;flex-direction:column;gap:12px}
+.canal{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.canal span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#BFD6E8;display:block}
+.canal b{font-size:1.05rem;user-select:all}
+.copiar{background:#fff;color:var(--tinta);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem;flex:none}
+footer{padding-block:34px;color:var(--suave);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* botão flutuante */
+.flutua{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--zap);display:none;align-items:center;justify-content:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.4)}
+.flutua svg{width:30px;height:30px}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .wrap,.suites,.cafe .wrap,.local,.aval-grade,.contato{grid-template-columns:1fr}
+  .exp,.info-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .elogios{grid-template-columns:1fr}
+  .flutua{display:flex}
+  .foto-hero{max-height:520px}
+}
+@media (max-width:560px){
+  section{padding-block:56px}
+  .provas{grid-template-columns:1fr}
+  .exp,.info-grade{grid-template-columns:1fr}
+  .lista{grid-template-columns:1fr}
+  .barra{grid-template-columns:110px minmax(0,1fr) 34px}
+  .contato{padding:26px;border-radius:24px}
+  .topo .btn span{display:none}
+  .galeria{grid-auto-rows:140px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="zap" viewBox="0 0 32 32"><path d="M16 4.5A11.5 11.5 0 0 0 6.1 21.8L4.5 27.5l5.9-1.5A11.5 11.5 0 1 0 16 4.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.8 10.6c.3-.7.8-.7 1.2-.7h.7c.2 0 .5 0 .7.6l1 2.3c.1.3 0 .6-.1.8l-.7.8c-.2.2-.2.5 0 .8.5.8 1.2 1.7 2 2.4 1 .8 1.7 1.1 2.4 1.3.3.1.6 0 .8-.2l.9-1.1c.2-.3.5-.3.8-.2l2.3 1.1c.3.2.5.3.5.6 0 .6-.3 1.7-1 2.2-.7.6-1.9.9-3.2.6-1.5-.4-3.2-1.2-4.7-2.6-1.8-1.6-3.1-3.5-3.5-4.8-.4-1.4 0-2.4.5-2.9z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Pousada Beira Mar, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="8" fill="#F2C230"/><path d="M3 27c4 0 4-3 8.5-3s4.5 3 8.5 3 4-3 8.5-3 4.5 3 8.5 3" fill="none" stroke="#1E6FA8" stroke-width="3" stroke-linecap="round"/><path d="M3 33c4 0 4-3 8.5-3s4.5 3 8.5 3 4-3 8.5-3 4.5 3 8.5 3" fill="none" stroke="#2BAFC0" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Pousada Beira Mar</b><small>Bertioga · SP</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a>
+    </nav>
+    <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20na%20Pousada%20Beira%20Mar." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg><span>Reservar</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-texto">
+        <span class="rotulo">Praia da Enseada · Bertioga</span>
+        <h1>Pé na areia, <em>a menos de 20 metros</em> do mar.</h1>
+        <p class="sub">Uma pousada simples e acolhedora no Centro de Bertioga, para acordar com o barulho das ondas, ver o nascer do sol na Enseada e começar o dia com café da manhã caseiro.</p>
+        <div class="acoes">
+          <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20e%20valores." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Reservar pelo WhatsApp</a>
+          <a class="btn btn-claro" href="#suites">Ver as suítes</a>
+        </div>
+        <div class="provas">
+          <div><b>9,7</b><span>nota de localização no Booking, em 244 avaliações</span></div>
+          <div><b>20 m</b><span>da areia da Praia da Enseada</span></div>
+          <div><b>Grátis</b><span>estacionamento privativo e Wi-Fi</span></div>
+        </div>
+      </div>
+      <div class="foto-hero">
+        <img src="fotos/frente-pousada.jpg" alt="Fachada amarela da Pousada Beira Mar, com jardim, coqueiros, mesas e guarda-sol sob céu azul" width="1080" height="1350">
+        <div class="selo"><b>7,5</b><span>Nota geral no Booking<br>246 avaliações</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suites">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Suítes</span>
+        <h2>Suítes para casal, família e grupo de amigos.</h2>
+        <p>Todas com banheiro privativo, ar-condicionado e TV. Algumas têm varanda térrea com vista para o jardim.</p>
+      </div>
+      <div class="suites">
+        <article class="suite">
+          <div class="img com-foto" style="background-image:url('fotos/suite-familia.jpg')" role="img" aria-label="Suíte 6 com cama de casal e beliche"><span>Suíte 6 com cama de casal e beliche</span></div>
+          <div class="minis"><div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte com cama de casal"><span>Suíte com cama de casal</span></div><div class="img com-foto" style="background-image:url('fotos/suite-ar.jpg')" role="img" aria-label="Suíte com ar-condicionado e ventilador"><span>Suíte com ar-condicionado e ventilador</span></div><div class="img com-foto" style="background-image:url('fotos/suite-beliche.jpg')" role="img" aria-label="Suíte com beliche e TV"><span>Suíte com beliche e TV</span></div></div>
+          <div class="corpo">
+            <h3>Suíte 6 · até 4 pessoas</h3>
+            <ul class="lista">
+              <li>TV Smart</li><li>Wi-Fi</li><li>Frigobar</li><li>Ar-condicionado</li><li>Ventilador de teto</li><li>Banheiro privativo</li>
+            </ul>
+            <p style="color:var(--suave);font-size:.92rem">Outras suítes e capacidades: <span class="confirmar">[confirmar com o hotel]</span></p>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+          </div>
+        </article>
+        <aside class="todas">
+          <span class="rotulo" style="color:var(--sol)">Em todas as suítes</span>
+          <h3>Conforto de casa, a passos da praia.</h3>
+          <ul class="lista">
+            <li>Banheiro privativo com chuveiro</li><li>Ar-condicionado</li><li>TV de tela plana</li><li>Roupa de cama e toalhas</li><li>Wi-Fi grátis</li><li>Estacionamento privativo grátis</li><li>Cadeira de praia e guarda-sol emprestados</li>
+          </ul>
+          <p>Para família grande ou turma de amigos, juntamos suítes para todo mundo ficar perto. Fale com a gente pelo WhatsApp.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencias" style="background:var(--cartao)">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Experiências</span>
+        <h2>O que faz a estadia aqui ser diferente.</h2>
+      </div>
+      <div class="exp">
+        <article><div class="img com-foto" style="background-image:url('fotos/por-do-sol.jpg')" role="img" aria-label="Sol entre os coqueiros na orla"><span>Sol entre os coqueiros na orla</span></div><div class="txt"><h3>Nascer do sol na Enseada</h3><p>A praia fica a poucos passos. É só atravessar e ver o dia começar no mar.</p></div></article>
+        <article><div class="img g-lua"><span>Noite de lua</span></div><div class="txt"><h3>Noites de lua cheia</h3><p>O mar iluminado pela lua, um dos registros mais bonitos do nosso Instagram.</p></div></article>
+        <article><div class="img com-foto" style="background-image:url('fotos/varanda.jpg')" role="img" aria-label="Varanda com mesa e cadeiras ao lado das suítes"><span>Varanda com mesa e cadeiras ao lado das suítes</span></div><div class="txt"><h3>Família e amigos juntos</h3><p>Espaço para juntar a família grande e a turma e voltar com histórias para contar.</p></div></article>
+        <article><div class="img g-cafe"><span>Virada do Ano</span></div><div class="txt"><h3>Pacote Virada do Ano</h3><p>Réveillon com o pé na areia, de frente para o mar. Valores e datas: <span class="confirmar">[confirmar com o hotel]</span></p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe" class="cafe">
+    <div class="wrap">
+      <div class="img com-foto" style="background-image:url('fotos/cafe-mesa.jpg')" role="img" aria-label="Café da manhã com pastel, ovos e pão caseiro"><span>Café da manhã com pastel, ovos e pão caseiro</span></div>
+      <div class="cab" style="margin:0">
+        <span class="rotulo">Café da manhã</span>
+        <h2>O café do Victor.</h2>
+        <blockquote class="citacao-cafe">
+          <p>“O café que o Victor (filho) faz é bom demais.”</p>
+          <footer><b>Rosiane</b> · nota 8,0 no Booking · abril de 2026</footer>
+        </blockquote>
+        <p>A pousada é tocada por pai e filho, e o café da manhã é feito por eles: simples, caprichado e servido com o cuidado de quem recebe em casa. É um dos pontos que os hóspedes mais elogiam.</p>
+        <ul>
+          <li>Incluso na diária <span class="confirmar">[confirmar com o hotel]</span></li>
+          <li>Horário <span class="confirmar">[confirmar com o hotel]</span></li>
+        </ul>
+        <a class="btn btn-zap" style="align-self:flex-start" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20reservar%20com%20o%20caf%C3%A9%20da%20manh%C3%A3%20do%20Victor.%20Tem%20disponibilidade%3F" target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Quero acordar com esse café</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="localizacao">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Localização</span>
+        <h2>No Centro de Bertioga, de frente para a Enseada.</h2>
+        <p>A localização é a nota mais alta da pousada no Booking: 9,7. Casais deram a mesma nota para viagem a dois.</p>
+      </div>
+      <div class="local">
+        <div class="mapa mapa-google">
+          <iframe title="Mapa da Pousada Beira Mar na Av. Tomé de Souza, 1191, Bertioga" src="https://www.google.com/maps?q=Av.+Tom%C3%A9+de+Souza,+1191,+Centro,+Bertioga+-+SP,+11250-261&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="info">
+          <div class="linha-info"><span>Endereço</span><b>Av. Tomé de Souza, 1191 · Centro<br>Bertioga · SP · 11250-261</b></div>
+          <div class="linha-info"><span>Praia</span><b>Praia da Enseada, a menos de 20 m</b></div>
+          <div class="linha-info"><span>Aeroporto de Guarulhos</span><b>92 km</b></div>
+          <div class="linha-info"><span>Estacionamento</span><b>Privativo e grátis</b></div>
+          <a class="btn btn-claro" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        </div>
+      </div>
+      <div class="ape">
+        <div class="ape-cab"><span class="rotulo">A pé da pousada</span><p>Tudo o que você precisa fica a uma caminhada pela orla.</p></div>
+        <div class="ape-lista">
+          <a class="ape-item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20-%20SP&amp;destination=Semar%20Supermercados%2C%20Av.%20Anchieta%2C%202141%2C%20Bertioga&amp;travelmode=walking" target="_blank" rel="noopener">
+            <div class="ape-tempo"><svg class="ico-pe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10.5 8.5 8 21M12.5 8l-1 5 3 2 1 6M11.5 13l-3-1.5-1.5 3M13 8.5l3 2.5 2.5-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>14</b><span>min</span></div>
+            <div class="ape-txt"><h3>Supermercado</h3><p>Semar, aberto 24 horas. O Krill fica a 15 min.</p><small>1,0 km · ver rota</small></div>
+          </a>
+          <a class="ape-item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20-%20SP&amp;destination=Restaurante%20Isa%2C%20Av.%20Anchieta%2C%20708%2C%20Bertioga&amp;travelmode=walking" target="_blank" rel="noopener">
+            <div class="ape-tempo"><svg class="ico-pe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10.5 8.5 8 21M12.5 8l-1 5 3 2 1 6M11.5 13l-3-1.5-1.5 3M13 8.5l3 2.5 2.5-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>15</b><span>min</span></div>
+            <div class="ape-txt"><h3>Rua do almoço</h3><p>Av. Anchieta: restaurantes por quilo e bufê, como o Restaurante Isa.</p><small>1,1 km · ver rota</small></div>
+          </a>
+          <a class="ape-item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20-%20SP&amp;destination=Pra%C3%A7a%20Vicente%20Molinari%2C%20Bertioga%20-%20SP&amp;travelmode=walking" target="_blank" rel="noopener">
+            <div class="ape-tempo"><svg class="ico-pe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10.5 8.5 8 21M12.5 8l-1 5 3 2 1 6M11.5 13l-3-1.5-1.5 3M13 8.5l3 2.5 2.5-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>17</b><span>min</span></div>
+            <div class="ape-txt"><h3>Centrinho</h3><p>Praça Vicente Molinari, com comércio e restaurantes como o Caravelas.</p><small>1,2 km · ver rota</small></div>
+          </a>
+          <a class="ape-item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20-%20SP&amp;destination=Forte%20S%C3%A3o%20Jo%C3%A3o%2C%20Bertioga%20-%20SP&amp;travelmode=walking" target="_blank" rel="noopener">
+            <div class="ape-tempo"><svg class="ico-pe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10.5 8.5 8 21M12.5 8l-1 5 3 2 1 6M11.5 13l-3-1.5-1.5 3M13 8.5l3 2.5 2.5-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>21</b><span>min</span></div>
+            <div class="ape-txt"><h3>Forte São João</h3><p>Museu no forte histórico, caminhando pela orla da Enseada.</p><small>1,5 km · ver rota</small></div>
+          </a>
+          <a class="ape-item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Av.%20Tom%C3%A9%20de%20Souza%2C%201191%2C%20Bertioga%20-%20SP&amp;destination=Mercado%20Municipal%20de%20Pescados%2C%20Bertioga%20-%20SP&amp;travelmode=walking" target="_blank" rel="noopener">
+            <div class="ape-tempo"><svg class="ico-pe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10.5 8.5 8 21M12.5 8l-1 5 3 2 1 6M11.5 13l-3-1.5-1.5 3M13 8.5l3 2.5 2.5-.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>24</b><span>min</span></div>
+            <div class="ape-txt"><h3>Calçadão do Canal</h3><p>Mercado de peixe, bares e restaurantes à beira do canal.</p><small>1,8 km · ver rota</small></div>
+          </a>
+        </div>
+        <p class="ape-fonte">Tempos de caminhada calculados no Google Maps em 09/12/2026, pelo caminho mais curto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="aval">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Avaliações</span>
+        <h2>O que os hóspedes dizem.</h2>
+        <p>Notas reais do Booking.com, de 1 a 10.</p>
+      </div>
+      <div class="aval-grade">
+        <div class="nota">
+          <div class="grande"><b>7,5</b><span>Bom<br>246 avaliações</span></div>
+          <p style="color:#DCE7EF">Localização excelente: <b style="color:var(--sol)">9,7</b>, a nota mais alta da pousada.</p>
+          <small>Fonte: Booking.com, consultado em 09/12/2026.</small>
+        </div>
+        <div class="barras">
+          <div class="barra forte"><span>Localização</span><div class="trilho"><i style="width:97%"></i></div><b>9,7</b></div>
+          <div class="barra"><span>Atendimento</span><div class="trilho"><i style="width:82%"></i></div><b>8,2</b></div>
+          <div class="barra"><span>Wi-Fi</span><div class="trilho"><i style="width:79%"></i></div><b>7,9</b></div>
+          <div class="barra"><span>Limpeza</span><div class="trilho"><i style="width:77%"></i></div><b>7,7</b></div>
+          <div class="barra"><span>Custo-benefício</span><div class="trilho"><i style="width:77%"></i></div><b>7,7</b></div>
+          <div class="barra"><span>Conforto</span><div class="trilho"><i style="width:74%"></i></div><b>7,4</b></div>
+          <div class="barra"><span>Comodidades</span><div class="trilho"><i style="width:73%"></i></div><b>7,3</b></div>
+        </div>
+      </div>
+      <div class="elogios">
+        <div><b>Pé na areia</b>Os hóspedes destacam acordar com o som das ondas e sair direto para a praia.</div>
+        <div><b>Bem recebidos</b>Pai e filho cuidam da pousada, e os hóspedes citam o Kleber e o Victor pelo atendimento atencioso.</div>
+        <div><b>Café da manhã</b>Simples, caprichado e servido com atenção, segundo quem já se hospedou.</div>
+      </div>
+      <article class="depoimento">
+        <div class="dep-topo"><div><b>Rosiane</b><span>Brasil · avaliação de 17/04/2026</span></div><em>8,0</em></div>
+        <h3>Valeu a pena!</h3>
+        <p>“A pousada tem uma localização ótima. Os responsáveis pela pousada são o pai e o filho. Eles são atenciosos e educados. O café que o Victor (filho) faz é bom demais. Eles possuem cadeiras de praia e guarda-sol para emprestar.”</p>
+      </article>
+      <p class="fonte">Avaliação publicada no Booking.com. Elogios resumidos das avaliações públicas do Booking.com.</p>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Galeria</span>
+        <h2>Um pouco da pousada.</h2>
+      </div>
+      <div class="galeria">
+        <div class="real"><img src="fotos/frente-pousada.jpg" alt="Jardim e fachada amarela da pousada" loading="lazy"></div>
+        <div class="img com-foto larga" style="background-image:url('fotos/por-do-sol.jpg')" role="img" aria-label="Sol na orla da Enseada"><span>Sol na orla da Enseada</span></div>
+        <div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte"><span>Suíte</span></div>
+        <div class="img com-foto" style="background-image:url('fotos/cafe-frutas.jpg')" role="img" aria-label="Frutas do café da manhã"><span>Frutas do café da manhã</span></div>
+        <div class="img g-lua"><span>Lua sobre o mar</span></div>
+        <div class="img com-foto" style="background-image:url('fotos/jardim.jpg')" role="img" aria-label="Jardim e área externa"><span>Jardim e área externa</span></div>
+        <div class="img com-foto" style="background-image:url('fotos/coqueiros.jpg');grid-column:1 / -1;background-position:center 35%" role="img" aria-label="Coqueiros na Praia da Enseada"><span>Coqueiros na Praia da Enseada</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="informacoes" style="background:var(--areia)">
+    <div class="wrap">
+      <div class="cab">
+        <span class="rotulo">Informações</span>
+        <h2>Antes de chegar.</h2>
+      </div>
+      <div class="info-grade">
+        <div><span>Check-in</span><b>14h às 22h</b><p>Avise pelo WhatsApp se for chegar depois.</p></div>
+        <div><span>Check-out</span><b>7h às 12h</b><p>Aproveite a praia na manhã da saída.</p></div>
+        <div><span>Crianças</span><b>Bem-vindas</b><p>Crianças de qualquer idade.</p></div>
+        <div><span>Estacionamento</span><b>Grátis</b><p>Privativo, dentro da pousada.</p></div>
+        <div><span>Animais de estimação</span><b><span class="confirmar">[confirmar com o hotel]</span></b><p>Pergunte antes de reservar.</p></div>
+        <div><span>Para a praia</span><b>Cadeira e guarda-sol</b><p>Emprestamos para você descer para a areia sem carregar nada.</p></div>
+        <div><span>Cancelamento</span><b>Varia por tarifa</b><p>As condições são informadas na reserva.</p></div>
+      </div>
+      <div style="margin-top:40px">
+        <div class="cab"><span class="rotulo">Perguntas frequentes</span><h2>Dúvidas comuns.</h2></div>
+        <details><summary>A pousada fica mesmo de frente para a praia?</summary><p>Sim. Estamos a menos de 20 metros da areia da Praia da Enseada, no Centro de Bertioga.</p></details>
+        <details><summary>O café da manhã está incluso?</summary><p><span class="confirmar">[confirmar com o hotel]</span></p></details>
+        <details><summary>Tem estacionamento?</summary><p>Sim, estacionamento privativo e grátis para hóspedes.</p></details>
+        <details><summary>Dá para hospedar família grande ou grupo de amigos?</summary><p>Sim. A Suíte 6 acomoda até 4 pessoas e reservamos mais suítes para o grupo ficar junto. Chame no WhatsApp com o número de pessoas.</p></details>
+        <details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in das 14h às 22h e check-out das 7h às 12h.</p></details>
+        <details><summary>Vocês têm pacote para o Réveillon?</summary><p>Sim, temos o pacote Virada do Ano com o pé na areia. Valores e datas pelo WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="contato">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="rotulo" style="color:var(--sol)">Reservas</span>
+          <h2>Vem se hospedar com a gente.</h2>
+          <p>Fale direto com a pousada pelo WhatsApp: respondemos com disponibilidade e valores para as suas datas.</p>
+          <a class="btn btn-zap" style="align-self:flex-start" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20hospedagem." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Chamar no WhatsApp</a>
+        </div>
+        <div class="canais">
+          <div class="canal"><div><span>WhatsApp</span><b id="c-zap">(13) 99674-7219</b></div><button class="copiar" type="button" data-alvo="c-zap">copiar</button></div>
+          <div class="canal"><div><span>Instagram</span><b><a href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener" style="text-decoration:none">@pousadabeiramarpraia</a></b></div></div>
+          <div class="canal"><div><span>Endereço</span><b id="c-end">Av. Tomé de Souza, 1191 · Bertioga · SP</b></div><button class="copiar" type="button" data-alvo="c-end">copiar</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Pousada Beira Mar · Bertioga, SP</span><span>Av. Tomé de Souza, 1191 · Centro · 11250-261</span></div>
+</footer>
+
+<a class="flutua" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp" style="color:#fff"><svg><use href="#zap"/></svg></a>
+
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.alvo); var txt=el.innerText.trim();
+    var ok=function(){b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,function(){selecionar(el);})}else{selecionar(el)}
+  });
+});
+function selecionar(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+</script>
+</body>
+</html>
