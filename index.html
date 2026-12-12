@@ -474,7 +474,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .fs-caixa .btn{justify-content:center;width:100%}
 .fs-caixa small{font-size:.8rem;color:var(--suave);line-height:1.45}
 .fs-nota{display:block;margin-top:4px;font-size:.8rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave);line-height:1.45;background:var(--areia);border-radius:10px;padding:8px 10px}
+
+.duvidas{padding-block:56px;background:var(--fundo)}
+.duv-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.duv-grade article{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.duv-grade svg{width:28px;height:28px;color:var(--mar)}
+.duv-grade h3{font-size:1.08rem;line-height:1.3}
+.duv-grade p{color:var(--suave);font-size:.95rem;line-height:1.55}
+.duv-grade .duv-zap{background:var(--areia);border-color:transparent;justify-content:center}
+.duv-grade .duv-zap .btn{align-self:flex-start;margin-top:4px}
+@media (max-width:960px){.duv-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.duv-grade{grid-template-columns:1fr}.duvidas{padding-block:44px}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quais são os horários de check-in e check-out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A diária começa às 14h e termina às 12h do dia da saída. A chegada é flexível entre 14h e 22h (depois disso, combine pelo WhatsApp), mas o horário da diária não muda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Consigo entrar mais cedo ou sair mais tarde?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, é possível, com custo adicional. Consulte a disponibilidade e o valor pelo WhatsApp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o pré-pagamento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pedimos 50% antecipado no PIX, ou enviamos um link de pagamento do valor total, que pode ser parcelado, com as taxas da máquina. O cancelamento pode ser feito até 14 dias antes da data da reserva."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O estacionamento está incluso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O estacionamento é privativo, dentro da pousada, e não tem custo para hóspedes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual o horário do café da manhã?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das 8h30 às 10h. Se você tiver um compromisso cedo, como uma prova esportiva na cidade, dá para combinar um café mais cedo."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -489,7 +548,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <span><b>Pousada Beira Mar Praia</b><small>Bertioga · SP</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a><a href="bertioga.html">Bertioga</a><a class="so-cel sub" href="bertioga.html#festas">Calendário de eventos</a><a class="so-cel sub" href="bertioga.html#praias">Praias</a><a class="so-cel sub" href="bertioga.html#passeios">Passeios</a><a class="so-cel" href="#galeria">Galeria</a><a class="so-cel" href="#informacoes">Informações</a><a class="so-cel" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#suites">Suítes</a><a class="so-cel" href="#duvidas">Dúvidas frequentes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a><a href="bertioga.html">Bertioga</a><a class="so-cel sub" href="bertioga.html#festas">Calendário de eventos</a><a class="so-cel sub" href="bertioga.html#praias">Praias</a><a class="so-cel sub" href="bertioga.html#passeios">Passeios</a><a class="so-cel" href="#galeria">Galeria</a><a class="so-cel" href="#informacoes">Informações</a><a class="so-cel" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <div class="topo-acoes"><button type="button" class="menu-abre" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="btn-ig" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener" aria-label="Instagram da pousada"><svg class="ico-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20na%20Pousada%20Beira%20Mar." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg><span>Reservar</span></a></div>
   </div>
@@ -527,6 +586,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <button type="submit" class="btn btn-zap"><svg class="ico-zap"><use href="#zap"/></svg>Consultar no WhatsApp</button>
         <small>A pousada responde pelo WhatsApp com valores e disponibilidade. Nenhum pagamento é feito aqui.</small>
       </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="duvidas">
+    <div class="wrap">
+      <div class="cab"><span class="rotulo">Antes de reservar</span><h2>As perguntas que mais recebemos.</h2></div>
+      <div class="duv-grade">
+        <article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Quais são os horários de check-in e check-out?</h3><p>A diária começa às 14h e termina às 12h do dia da saída. A chegada é flexível entre 14h e 22h (depois disso, combine pelo WhatsApp), mas o horário da diária não muda.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Consigo entrar mais cedo ou sair mais tarde?</h3><p>Sim, é possível, com custo adicional. Consulte a disponibilidade e o valor pelo WhatsApp.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Como funciona o pré-pagamento?</h3><p>Pedimos 50% antecipado no PIX, ou enviamos um link de pagamento do valor total, que pode ser parcelado, com as taxas da máquina. O cancelamento pode ser feito até 14 dias antes da data da reserva.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="3" rx="1"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg><h3>O estacionamento está incluso?</h3><p>Sim. O estacionamento é privativo, dentro da pousada, e não tem custo para hóspedes.</p></article>
+        <article><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><h3>Qual o horário do café da manhã?</h3><p>Das 8h30 às 10h. Se você tiver um compromisso cedo, como uma prova esportiva na cidade, dá para combinar um café mais cedo.</p></article>
+        <article class="duv-zap"><h3>Ficou alguma dúvida?</h3><p>Outras informações, é só perguntar no WhatsApp da pousada.</p><a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20hospedagem." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Perguntar no WhatsApp</a></article>
       </div>
     </div>
   </section>
@@ -812,12 +885,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <div><span>Estacionamento</span><b>Grátis</b><p>Privativo, dentro da pousada.</p></div>
         <div><span>Animais de estimação</span><b>Consulte antes</b><p><a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20se%20a%20pousada%20aceita%20pet." target="_blank" rel="noopener">Pergunte pelo WhatsApp</a> antes de reservar.</p></div>
         <div><span>Para a praia</span><b>Cadeira e guarda-sol</b><p>Emprestamos para você descer para a areia sem carregar nada.</p></div>
-        <div><span>Cancelamento</span><b>Varia por tarifa</b><p>As condições são informadas na reserva.</p></div>
+        <div><span>Café da manhã</span><b>8h30 às 10h</b><p>Tem compromisso cedo? Dá para combinar um café antes.</p></div>
+        <div><span>Pagamento</span><b>50% no PIX</b><p>Ou link do valor total, com parcelamento. Cancelamento até 14 dias antes.</p></div>
       </div>
       <div style="margin-top:40px">
         <div class="cab"><span class="rotulo">Perguntas frequentes</span><h2>Dúvidas comuns.</h2></div>
         <details><summary>A pousada fica mesmo de frente para a praia?</summary><p>Sim. Estamos a menos de 20 metros da areia da Praia da Enseada, no Centro de Bertioga.</p></details>
-        <details><summary>O café da manhã está incluso?</summary><p>Servimos café da manhã feito na pousada. As condições de cada tarifa são informadas na reserva: <a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20se%20o%20caf%C3%A9%20da%20manh%C3%A3%20est%C3%A1%20incluso%20na%20di%C3%A1ria." target="_blank" rel="noopener">confirme pelo WhatsApp</a>.</p></details>
+        <details><summary>O café da manhã está incluso? Qual o horário?</summary><p>Servimos café da manhã feito na pousada, das 8h30 às 10h. Se você tiver um compromisso cedo, como uma prova esportiva na cidade, dá para combinar um café mais cedo.</p></details>
         <details><summary>Tem estacionamento?</summary><p>Sim, estacionamento privativo e grátis para hóspedes.</p></details>
         <details><summary>Dá para hospedar família grande ou grupo de amigos?</summary><p>Sim. A Suíte 7 acomoda até 6 pessoas, e dá para reservar mais de uma suíte para o grupo ficar junto. Chame no WhatsApp com o número de pessoas.</p></details>
         <details><summary>Qual o horário de check-in e check-out?</summary><p>A diária começa às 14h e termina às 12h do dia da saída. A chegada é flexível: você pode chegar entre 14h e 22h (depois disso, combine pelo WhatsApp), mas o horário da diária não muda. A saída pode ser das 7h às 12h.</p></details>
