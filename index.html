@@ -473,6 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .fs-caixa input:focus,.fs-caixa select:focus,.fs-caixa textarea:focus{outline:2px solid var(--mar-2);outline-offset:1px}
 .fs-caixa .btn{justify-content:center;width:100%}
 .fs-caixa small{font-size:.8rem;color:var(--suave);line-height:1.45}
+.fs-nota{display:block;margin-top:4px;font-size:.8rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave);line-height:1.45;background:var(--areia);border-radius:10px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -805,7 +806,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <h2>Antes de chegar.</h2>
       </div>
       <div class="info-grade">
-        <div><span>Check-in</span><b>14h às 22h</b><p>Avise pelo WhatsApp se for chegar depois.</p></div>
+        <div><span>Check-in</span><b>A partir das 14h</b><p>Chegada flexível até 22h. Depois disso, combine pelo WhatsApp.</p></div>
         <div><span>Check-out</span><b>7h às 12h</b><p>Aproveite a praia na manhã da saída.</p></div>
         <div><span>Crianças</span><b>Bem-vindas</b><p>Crianças de qualquer idade.</p></div>
         <div><span>Estacionamento</span><b>Grátis</b><p>Privativo, dentro da pousada.</p></div>
@@ -819,7 +820,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <details><summary>O café da manhã está incluso?</summary><p>Servimos café da manhã feito na pousada. As condições de cada tarifa são informadas na reserva: <a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20se%20o%20caf%C3%A9%20da%20manh%C3%A3%20est%C3%A1%20incluso%20na%20di%C3%A1ria." target="_blank" rel="noopener">confirme pelo WhatsApp</a>.</p></details>
         <details><summary>Tem estacionamento?</summary><p>Sim, estacionamento privativo e grátis para hóspedes.</p></details>
         <details><summary>Dá para hospedar família grande ou grupo de amigos?</summary><p>Sim. A Suíte 7 acomoda até 6 pessoas, e dá para reservar mais de uma suíte para o grupo ficar junto. Chame no WhatsApp com o número de pessoas.</p></details>
-        <details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in das 14h às 22h e check-out das 7h às 12h.</p></details>
+        <details><summary>Qual o horário de check-in e check-out?</summary><p>A diária começa às 14h e termina às 12h do dia da saída. A chegada é flexível: você pode chegar entre 14h e 22h (depois disso, combine pelo WhatsApp), mas o horário da diária não muda. A saída pode ser das 7h às 12h.</p></details>
         <details><summary>Vocês têm pacote para o Réveillon?</summary><p>Sim, temos o pacote Virada do Ano com o pé na areia. Valores e datas pelo WhatsApp.</p></details>
       </div>
     </div>
@@ -1027,8 +1028,8 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
       <label>Saída<input type="date" name="saida" required></label>
       <label class="larga">Horário previsto de chegada<select name="hora">
         <option>Entre 14h e 16h</option><option>Entre 16h e 18h</option><option>Entre 18h e 20h</option><option>Entre 20h e 22h</option>
-        <option>Depois das 22h (combinar com a pousada)</option><option>Quero entrar antes das 14h (consultar)</option><option>Ainda não sei</option>
-      </select></label>
+        <option>Depois das 22h (combinar com a pousada)</option><option>Ainda não sei</option>
+      </select><span class="fs-nota">A diária começa às 14h. Aqui é só a hora em que você pretende chegar: a chegada é flexível entre 14h e 22h, mas o horário da diária não muda.</span></label>
       <label>Adultos<select name="adultos"></select></label>
       <label>Crianças<select name="criancas"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label class="larga">Idade das crianças<input type="text" name="idades" placeholder="Ex.: 3 e 8 anos" autocomplete="off"></label>
