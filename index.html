@@ -189,6 +189,29 @@ section{padding-block:76px;scroll-margin-top:72px}
 .dep-topo em{font-style:normal;background:#003B95;color:#fff;font-weight:700;border-radius:8px 8px 8px 0;padding:6px 10px}
 .depoimento p{color:var(--suave)}
 .link-zap{color:var(--mar);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.suites-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.suites-3 .suite > .img{aspect-ratio:4/3}
+.minis-2{grid-template-columns:1fr;display:none}
+.etq-pessoas{align-self:flex-start;background:var(--areia);color:var(--mar);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.lista-1{grid-template-columns:1fr}
+.todas-faixa{margin-top:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.9fr);gap:20px 28px;align-items:center}
+.topo-acoes{display:flex;align-items:center;gap:10px}
+.btn-ig{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);text-decoration:none}
+.ico-ig{width:22px;height:22px;flex:none}
+.btn-ig-grande{align-self:flex-start;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+footer a{color:inherit}
+@media (max-width:960px){.suites-3{grid-template-columns:1fr}.todas-faixa{grid-template-columns:1fr}}
+.suites-3 .corpo .btn{margin-top:auto}
+.galeria .com-foto,.galeria .real,.suite > .com-foto{cursor:zoom-in}
+.zoom{position:fixed;inset:0;margin:0;z-index:50;background:rgba(10,20,30,.92);display:flex;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.zoom figcaption{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-weight:600}
+.zoom button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.6rem;line-height:1;cursor:pointer}
+.zoom button:hover{background:rgba(255,255,255,.26)}
+.zoom .z-fechar{top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.zoom .z-ant{left:max(12px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.zoom .z-prox{right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
 /* localização */
 .local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .mapa{border-radius:24px;background:linear-gradient(180deg,#BFE6EC 0 46%,#F3EADB 46% 100%);position:relative;min-height:300px;overflow:hidden;border:1px solid var(--linha)}
@@ -316,9 +339,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <span><b>Pousada Beira Mar</b><small>Bertioga · SP</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
-      <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a>
+      <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a><a href="bertioga.html">Bertioga</a>
     </nav>
-    <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20na%20Pousada%20Beira%20Mar." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg><span>Reservar</span></a>
+    <div class="topo-acoes"><a class="btn-ig" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener" aria-label="Instagram da pousada"><svg class="ico-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20na%20Pousada%20Beira%20Mar." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg><span>Reservar</span></a></div>
   </div>
 </header>
 
@@ -351,30 +374,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="cab">
         <span class="rotulo">Suítes</span>
         <h2>Suítes para casal, família e grupo de amigos.</h2>
-        <p>Todas com banheiro privativo, ar-condicionado e TV. Algumas têm varanda térrea com vista para o jardim.</p>
+        <p>Três tipos de suíte, todas com banheiro privativo, ar-condicionado, TV e terraço. Valores variam por data: consulte pelo WhatsApp.</p>
       </div>
-      <div class="suites">
+      <div class="suites suites-3">
         <article class="suite">
-          <div class="img com-foto" style="background-image:url('fotos/suite-familia.jpg')" role="img" aria-label="Suíte 6 com cama de casal e beliche"><span>Suíte 6 com cama de casal e beliche</span></div>
-          <div class="minis"><div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte com cama de casal"><span>Suíte com cama de casal</span></div><div class="img com-foto" style="background-image:url('fotos/suite-ar.jpg')" role="img" aria-label="Suíte com ar-condicionado e ventilador"><span>Suíte com ar-condicionado e ventilador</span></div><div class="img com-foto" style="background-image:url('fotos/suite-beliche.jpg')" role="img" aria-label="Suíte com beliche e TV"><span>Suíte com beliche e TV</span></div></div>
+          <div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte com cama de casal"><span>Suíte com cama de casal</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-casal-2.jpg')" role="img" aria-label="Suíte Casal"><span>Suíte Casal</span></div></div>
           <div class="corpo">
-            <h3>Suíte 6 · até 4 pessoas</h3>
-            <ul class="lista">
-              <li>TV Smart</li><li>Wi-Fi</li><li>Frigobar</li><li>Ar-condicionado</li><li>Ventilador de teto</li><li>Banheiro privativo</li>
+            <span class="etq-pessoas">até 2 pessoas</span>
+            <h3>Suíte Casal</h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Algumas com vista para o jardim</li>
             </ul>
-            <p style="color:var(--suave);font-size:.92rem">Temos outras suítes para casal e família: <a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20quais%20su%C3%ADtes%20est%C3%A3o%20dispon%C3%ADveis%20para%20as%20minhas%20datas." target="_blank" rel="noopener">consulte as opções pelo WhatsApp</a>.</p>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Casal%20(at%C3%A9%202%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
           </div>
         </article>
-        <aside class="todas">
-          <span class="rotulo" style="color:var(--sol)">Em todas as suítes</span>
-          <h3>Conforto de casa, a passos da praia.</h3>
-          <ul class="lista">
-            <li>Banheiro privativo com chuveiro</li><li>Ar-condicionado</li><li>TV de tela plana</li><li>Roupa de cama e toalhas</li><li>Wi-Fi grátis</li><li>Estacionamento privativo grátis</li><li>Cadeira de praia e guarda-sol emprestados</li>
-          </ul>
-          <p>Para família grande ou turma de amigos, juntamos suítes para todo mundo ficar perto. Fale com a gente pelo WhatsApp.</p>
-        </aside>
+        <article class="suite">
+          <div class="img com-foto" style="background-image:url('fotos/suite-familia.jpg')" role="img" aria-label="Suíte com cama de casal e beliche"><span>Suíte com cama de casal e beliche</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-beliche-2.jpg')" role="img" aria-label="Suíte Família com beliche"><span>Suíte Família com beliche</span></div></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 4 pessoas</span>
+            <h3>Suíte Família com beliche</h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal e 1 beliche</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Vista para o jardim</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Fam%C3%ADlia%20com%20beliche%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+          </div>
+        </article>
+        <article class="suite">
+          <div class="img com-foto" style="background-image:url('fotos/suite-solteiros.jpg')" role="img" aria-label="Suíte com cama de casal e camas de solteiro"><span>Suíte com cama de casal e camas de solteiro</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-solteiros-2.jpg')" role="img" aria-label="Suíte Família com camas de solteiro"><span>Suíte Família com camas de solteiro</span></div></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 4 pessoas</span>
+            <h3>Suíte Família com camas de solteiro</h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal e 2 camas de solteiro</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Camas separadas para até 4 pessoas</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Fam%C3%ADlia%20com%20camas%20de%20solteiro%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+          </div>
+        </article>
       </div>
+      <aside class="todas todas-faixa">
+        <div><span class="rotulo" style="color:var(--sol)">Em todas as suítes</span>
+        <h3>Conforto de casa, a passos da praia.</h3></div>
+        <ul class="lista">
+          <li>Banheiro privativo com chuveiro</li><li>Ar-condicionado</li><li>TV de tela plana</li><li>Roupa de cama e toalhas</li><li>Wi-Fi grátis</li><li>Estacionamento privativo grátis</li><li>Café da manhã</li><li>Cadeira de praia e guarda-sol emprestados</li>
+        </ul>
+        <p>Família grande ou turma de amigos? Reservamos suítes lado a lado para todo mundo ficar perto. Fale com a gente pelo WhatsApp.</p>
+      </aside>
     </div>
   </section>
 
@@ -456,6 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <div class="ape-txt"><h3>Calçadão do Canal</h3><p>Mercado de peixe, bares e restaurantes à beira do canal.</p><small>1,8 km · ver rota</small></div>
           </a>
         </div>
+        <a class="btn btn-claro" href="bertioga.html" style="align-self:flex-start">Curiosidades de Bertioga: história, praias e passeios →</a>
         <p class="ape-fonte">Tempos de caminhada calculados no Google Maps em 09/12/2026, pelo caminho mais curto.</p>
       </div>
     </div>
@@ -503,6 +551,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="cab">
         <span class="rotulo">Galeria</span>
         <h2>Um pouco da pousada.</h2>
+        <p>Mais fotos, o nascer do sol do dia e as novidades estão no nosso Instagram.</p>
+        <a class="btn btn-ig-grande" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener"><svg class="ico-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Siga @pousadabeiramarpraia</a>
       </div>
       <div class="galeria">
         <div class="real"><img src="fotos/frente-pousada.jpg" alt="Jardim e fachada amarela da pousada" loading="lazy"></div>
@@ -563,7 +613,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </main>
 
 <footer>
-  <div class="wrap"><span>Pousada Beira Mar · Bertioga, SP</span><span>Av. Tomé de Souza, 1191 · Centro · 11250-261</span></div>
+  <div class="wrap"><span>Pousada Beira Mar · Bertioga, SP · <a href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram @pousadabeiramarpraia</a></span><span>Av. Tomé de Souza, 1191 · Centro · 11250-261</span></div>
 </footer>
 
 <a class="flutua" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp" style="color:#fff"><svg><use href="#zap"/></svg></a>
@@ -577,6 +627,40 @@ document.querySelectorAll('.copiar').forEach(function(b){
   });
 });
 function selecionar(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+</script>
+<figure class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="zoom-img" alt="">
+  <figcaption id="zoom-leg"></figcaption>
+  <button type="button" class="z-fechar" aria-label="Fechar">×</button>
+  <button type="button" class="z-ant" aria-label="Foto anterior">‹</button>
+  <button type="button" class="z-prox" aria-label="Próxima foto">›</button>
+</figure>
+<script>
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.galeria .com-foto, .galeria .real, .suite > .com-foto'));
+  var fotos=itens.map(function(el){
+    var img=el.querySelector('img');
+    var src=img?img.getAttribute('src'):((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1];
+    var leg=img?img.alt:(el.getAttribute('aria-label')||'');
+    return {src:src,leg:leg};
+  });
+  var z=document.getElementById('zoom'),zi=document.getElementById('zoom-img'),zl=document.getElementById('zoom-leg'),atual=0,ultimo=null;
+  function mostra(i){atual=(i+fotos.length)%fotos.length;zi.src=fotos[atual].src;zi.alt=fotos[atual].leg;zl.textContent=fotos[atual].leg;}
+  function abre(i){ultimo=document.activeElement;mostra(i);z.hidden=false;document.body.style.overflow='hidden';z.querySelector('.z-fechar').focus();}
+  function fecha(){z.hidden=true;document.body.style.overflow='';if(ultimo)ultimo.focus();}
+  itens.forEach(function(el,i){
+    el.setAttribute('tabindex','0');
+    el.addEventListener('click',function(){abre(i)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(i)}});
+  });
+  z.querySelector('.z-fechar').addEventListener('click',fecha);
+  z.querySelector('.z-ant').addEventListener('click',function(e){e.stopPropagation();mostra(atual-1)});
+  z.querySelector('.z-prox').addEventListener('click',function(e){e.stopPropagation();mostra(atual+1)});
+  z.addEventListener('click',function(e){if(e.target===z)fecha()});
+  document.addEventListener('keydown',function(e){if(z.hidden)return;if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')mostra(atual-1);if(e.key==='ArrowRight')mostra(atual+1);});
+  var x0=null;z.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  z.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mostra(atual+(dx<0?1:-1));x0=null});
+})();
 </script>
 </body>
 </html>
