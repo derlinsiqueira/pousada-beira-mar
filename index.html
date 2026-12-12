@@ -324,6 +324,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   .topo .btn span{display:none}
   .galeria{grid-auto-rows:140px}
 }
+
+.praia{margin-top:36px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:28px;align-items:center}
+.praia-txt h3{font-family:var(--f-titulo);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;margin:6px 0 10px}
+.praia-txt p{color:var(--suave);margin-bottom:18px}
+.praia-fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.praia-fotos .real{border-radius:16px;overflow:hidden;aspect-ratio:9/16;cursor:zoom-in}
+.praia-fotos .real img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.praia-fotos .real:hover img{transform:scale(1.04)}
+.btn-mar{display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;background:var(--mar);color:#fff;border-radius:999px;padding:14px 24px 14px 14px;font:700 1rem var(--f-texto);box-shadow:0 14px 30px -14px rgba(20,50,74,.6)}
+.btn-mar:hover{background:var(--mar-2)}
+.btn-mar .play{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.btn-mar .play svg{width:16px;height:16px;margin-left:3px}
+.video-mar{position:fixed;inset:0;margin:0;z-index:55;background:rgba(10,20,30,.94);display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.video-mar[hidden]{display:none}
+.video-mar video{width:min(100%,1100px);max-height:100%;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.video-mar .v-fechar{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));border:0;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+@media (max-width:900px){.praia{grid-template-columns:1fr}}
+@media (max-width:560px){.praia-fotos{grid-template-columns:repeat(2,minmax(0,1fr))}.btn-mar{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -436,6 +454,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <article><div class="img g-lua"><span>Noite de lua</span></div><div class="txt"><h3>Noites de lua cheia</h3><p>O mar iluminado pela lua, um dos registros mais bonitos do nosso Instagram.</p></div></article>
         <article><div class="img com-foto" style="background-image:url('fotos/varanda.jpg')" role="img" aria-label="Varanda com mesa e cadeiras ao lado das suítes"><span>Varanda com mesa e cadeiras ao lado das suítes</span></div><div class="txt"><h3>Família e amigos juntos</h3><p>Espaço para juntar a família grande e a turma e voltar com histórias para contar.</p></div></article>
         <article><div class="img g-cafe"><span>Virada do Ano</span></div><div class="txt"><h3>Pacote Virada do Ano</h3><p>Réveillon com o pé na areia, de frente para o mar. <a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20os%20valores%20do%20pacote%20Virada%20do%20Ano." target="_blank" rel="noopener">Consulte valores e datas pelo WhatsApp</a>.</p></div></article>
+      </div>
+      <div class="praia">
+        <div class="praia-txt">
+          <span class="rotulo">Na frente da pousada</span>
+          <h3>O sol nascendo na Enseada.</h3>
+          <p>A areia firme, o mar calmo e o céu dourado de manhã cedo. É só atravessar a avenida.</p>
+          <button type="button" class="btn-mar" id="abrir-video"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>Sinta o mar</button>
+        </div>
+        <div class="praia-fotos">
+          <div class="real"><img src="fotos/praia-sol-1.jpg" alt="Sol nascendo sobre a Praia da Enseada" loading="lazy"></div>
+          <div class="real"><img src="fotos/praia-sol-2.jpg" alt="Sol refletido na areia molhada da Enseada" loading="lazy"></div>
+          <div class="real"><img src="fotos/praia-sol-3.jpg" alt="Luz do sol desenhando a areia da praia" loading="lazy"></div>
+          <div class="real"><img src="fotos/praia-sol-4.jpg" alt="Céu dourado e reflexo do sol na Enseada" loading="lazy"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -683,6 +715,22 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
 })();
 </script>
 
+<div class="video-mar" id="video-mar" hidden role="dialog" aria-modal="true" aria-label="Vídeo do mar">
+  <video id="video-mar-v" src="fotos/sinta-o-mar.mp4" poster="fotos/praia-sol-4.jpg" controls playsinline preload="none"></video>
+  <button type="button" class="v-fechar" aria-label="Fechar vídeo">×</button>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('abrir-video'),m=document.getElementById('video-mar'),v=document.getElementById('video-mar-v');
+  if(!b||!m||!v) return;
+  function abre(){m.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});m.querySelector('.v-fechar').focus();}
+  function fecha(){v.pause();m.hidden=true;document.body.style.overflow='';b.focus();}
+  b.addEventListener('click',abre);
+  m.querySelector('.v-fechar').addEventListener('click',fecha);
+  m.addEventListener('click',function(e){if(e.target===m)fecha()});
+  document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')fecha()});
+})();
+</script>
 <figure class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <img id="zoom-img" alt="">
   <figcaption id="zoom-leg"></figcaption>
@@ -692,7 +740,7 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
 </figure>
 <script>
 (function(){
-  var itens=[].slice.call(document.querySelectorAll('.galeria .com-foto, .galeria .real, .suite > .com-foto'));
+  var itens=[].slice.call(document.querySelectorAll('.praia-fotos .real, .galeria .com-foto, .galeria .real, .suite > .com-foto'));
   var fotos=itens.map(function(el){
     var img=el.querySelector('img');
     var src=img?img.getAttribute('src'):((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1];
