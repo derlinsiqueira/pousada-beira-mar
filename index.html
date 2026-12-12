@@ -445,6 +445,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .foto-pontos button[aria-current="true"]{background:#fff;width:20px;border-radius:5px}
 .suite > .img > span{margin-bottom:14px}
 @media (max-width:480px){.topo-acoes .btn-zap{display:none}.ctl-galeria .dica{display:none}.ctl-galeria .pontos{gap:5px}.ctl-galeria .pontos button{width:7px;height:7px}.ctl-galeria .pontos button[aria-current="true"]{width:18px}}
+
+.suites-3{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;scrollbar-width:none;padding:4px 2px 8px;overscroll-behavior-x:contain}
+.suites-3::-webkit-scrollbar{display:none}
+.suites-3 .suite{flex:0 0 calc((100% - 36px) / 3);scroll-snap-align:start}
+#suites .carrossel-ctl{display:flex}
+.suite h3 small{display:block;font-family:var(--f-texto);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mar);margin-top:4px}
+.suite.sem-fotos > .img::before{background:linear-gradient(180deg,rgba(9,24,38,.05) 30%,rgba(9,24,38,.6))}
+@media (max-width:960px){.suites-3{margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 8px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px));gap:14px}.suites-3 .suite{flex:0 0 min(86%,440px)}}
+@media (max-width:480px){#suites .carrossel-ctl .dica{display:none}}
 </style>
 </head>
 <body>
@@ -490,9 +499,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <div class="campos">
           <label>Chegada<input type="date" name="chegada" required></label>
           <label>Saída<input type="date" name="saida" required></label>
-          <label>Adultos<select name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Adultos<select name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
           <label>Crianças<select name="criancas"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
-          <label class="larga">Suíte<select name="suite"><option value="">Qualquer suíte</option><option>Suíte Casal</option><option>Suíte Família com beliche</option><option>Suíte Família com camas de solteiro</option></select></label>
+          <label class="larga">Suíte<select name="suite"><option value="">Qualquer suíte</option><option>Suíte 1 · casal, até 2</option><option>Suíte 2 · casal, até 2</option><option>Suíte 3 · família, até 4</option><option>Suíte 4 · família, até 4</option><option>Suíte 5 · casal, até 2</option><option>Suíte 6 · família, até 4</option><option>Suíte 7 · família grande, até 6</option></select></label>
         </div>
         <p class="reserva-erro" role="alert" hidden></p>
         <button type="submit" class="btn btn-zap"><svg class="ico-zap"><use href="#zap"/></svg>Consultar no WhatsApp</button>
@@ -506,45 +515,93 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="wrap">
       <div class="cab">
         <span class="rotulo">Suítes</span>
-        <h2>Suítes para casal, família e grupo de amigos.</h2>
-        <p>Três tipos de suíte, todas com banheiro privativo, ar-condicionado, TV e terraço. Valores variam por data: consulte pelo WhatsApp.</p>
+        <h2>Sete suítes, para casal e família.</h2>
+        <p>Sete suítes, para casal ou família, todas com banheiro privativo, ar-condicionado e TV. Valores variam por data: consulte pelo WhatsApp.</p>
       </div>
-      <div class="carrossel-ctl" aria-label="Escolher suíte"><span class="dica">Arraste para o lado para ver as 3 suítes</span><div class="pontos"></div><div class="setas"><button type="button" class="c-ant" aria-label="Suíte anterior">‹</button><button type="button" class="c-prox" aria-label="Próxima suíte">›</button></div></div>
+      <div class="carrossel-ctl" aria-label="Escolher suíte"><span class="dica">Arraste para o lado para ver as 7 suítes</span><div class="pontos"></div><div class="setas"><button type="button" class="c-ant" aria-label="Suíte anterior">‹</button><button type="button" class="c-prox" aria-label="Próxima suíte">›</button></div></div>
       <div class="suites suites-3" data-auto="6000">
-        <article class="suite">
-          <div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte com cama de casal"><span>Suíte com cama de casal</span></div>
-          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-casal-2.jpg')" role="img" aria-label="Suíte Casal"><span>Suíte Casal</span></div></div>
+        <article class="suite" id="suite-1">
+          <div class="img com-foto" style="background-image:url('fotos/suite1-a.jpg')" role="img" aria-label="Suíte 1"><span>Suíte 1</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite1-b.jpg')" role="img" aria-label="Suíte 1"><span>Suíte 1</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 2 pessoas</span>
-            <h3>Suíte Casal</h3>
+            <h3>Suíte 1 <small>Casal</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Algumas com vista para o jardim</li>
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Casal%20(at%C3%A9%202%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%201%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 1</a>
           </div>
         </article>
-        <article class="suite">
-          <div class="img com-foto" style="background-image:url('fotos/suite-familia.jpg')" role="img" aria-label="Suíte com cama de casal e beliche"><span>Suíte com cama de casal e beliche</span></div>
-          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-beliche-2.jpg')" role="img" aria-label="Suíte Família com beliche"><span>Suíte Família com beliche</span></div></div>
+        <article class="suite" id="suite-2">
+          <div class="img com-foto" style="background-image:url('fotos/suite2-a.jpg')" role="img" aria-label="Suíte 2"><span>Suíte 2</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite2-b.jpg')" role="img" aria-label="Suíte 2"><span>Suíte 2</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
-            <span class="etq-pessoas">até 4 pessoas</span>
-            <h3>Suíte Família com beliche</h3>
+            <span class="etq-pessoas">até 2 pessoas</span>
+            <h3>Suíte 2 <small>Casal</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal e 1 beliche</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Vista para o jardim</li>
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Fam%C3%ADlia%20com%20beliche%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%202%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 2</a>
           </div>
         </article>
-        <article class="suite">
-          <div class="img com-foto" style="background-image:url('fotos/suite-solteiros.jpg')" role="img" aria-label="Suíte com cama de casal e camas de solteiro"><span>Suíte com cama de casal e camas de solteiro</span></div>
-          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-solteiros-2.jpg')" role="img" aria-label="Suíte Família com camas de solteiro"><span>Suíte Família com camas de solteiro</span></div></div>
+        <article class="suite" id="suite-3">
+          <div class="img com-foto" style="background-image:url('fotos/suite3-a.jpg')" role="img" aria-label="Suíte 3"><span>Suíte 3</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite3-b.jpg')" role="img" aria-label="Suíte 3"><span>Suíte 3</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 4 pessoas</span>
-            <h3>Suíte Família com camas de solteiro</h3>
+            <h3>Suíte 3 <small>Família</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal e 2 camas de solteiro</li><li>15 m² com terraço</li><li>Ar-condicionado e TV de tela plana</li><li>Camas separadas para até 4 pessoas</li>
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%20Fam%C3%ADlia%20com%20camas%20de%20solteiro%20(at%C3%A9%204%20pessoas)." target="_blank" rel="noopener" style="align-self:flex-start"><svg class="ico-zap"><use href="#zap"/></svg>Consultar disponibilidade</a>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%203%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 3</a>
+          </div>
+        </article>
+        <article class="suite sem-fotos" id="suite-4">
+          <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 4 em breve"><span>Banheiro padrão · fotos da Suíte 4 em breve</span></div>
+          <div class="minis minis-2"></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 4 pessoas</span>
+            <h3>Suíte 4 <small>Família</small></h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%204%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 4</a>
+          </div>
+        </article>
+        <article class="suite sem-fotos" id="suite-5">
+          <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 5 em breve"><span>Banheiro padrão · fotos da Suíte 5 em breve</span></div>
+          <div class="minis minis-2"></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 2 pessoas</span>
+            <h3>Suíte 5 <small>Casal</small></h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%205%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 5</a>
+          </div>
+        </article>
+        <article class="suite sem-fotos" id="suite-6">
+          <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 6 em breve"><span>Banheiro padrão · fotos da Suíte 6 em breve</span></div>
+          <div class="minis minis-2"></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 4 pessoas</span>
+            <h3>Suíte 6 <small>Família</small></h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 6</a>
+          </div>
+        </article>
+        <article class="suite" id="suite-7">
+          <div class="img com-foto" style="background-image:url('fotos/suite7-a.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div>
+          <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite7-b.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div><div class="img com-foto" style="background-image:url('fotos/suite7-c.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
+          <div class="corpo">
+            <span class="etq-pessoas">até 6 pessoas</span>
+            <h3>Suíte 7 <small>Família grande</small></h3>
+            <ul class="lista lista-1">
+              <li>1 cama de casal, 1 bicama e 2 camas de solteiro</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+            </ul>
+            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%207%20(fam%C3%ADlia%20grande%2C%20at%C3%A9%206%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 7</a>
           </div>
         </article>
       </div>
@@ -705,12 +762,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="galeria" data-auto="3800">
         <div class="real"><img src="fotos/frente-pousada.jpg" alt="Jardim e fachada amarela da pousada" loading="lazy"></div>
         <div class="real"><img src="fotos/praia-sol-4.jpg" alt="Céu dourado e reflexo do sol na Enseada" loading="lazy"></div>
-        <div class="real"><img src="fotos/suite-casal.jpg" alt="Suíte com cama de casal" loading="lazy"></div>
+        <div class="real"><img src="fotos/suite1-a.jpg" alt="Suíte 1, com cama de casal" loading="lazy"></div>
         <div class="real"><img src="fotos/praia-sol-2.jpg" alt="Sol refletido na areia molhada da Enseada" loading="lazy"></div>
         <div class="real"><img src="fotos/cafe-mesa.jpg" alt="Mesa do café da manhã" loading="lazy"></div>
         <div class="real"><img src="fotos/jardim.jpg" alt="Jardim e área externa" loading="lazy"></div>
         <div class="real"><img src="fotos/por-do-sol.jpg" alt="Sol entre os coqueiros na orla" loading="lazy"></div>
-        <div class="real"><img src="fotos/suite-familia.jpg" alt="Suíte Família com beliche" loading="lazy"></div>
+        <div class="real"><img src="fotos/suite7-a.jpg" alt="Suíte 7, para até 6 pessoas" loading="lazy"></div>
         <div class="real"><img src="fotos/praia-sol-3.jpg" alt="Luz do sol desenhando a areia da praia" loading="lazy"></div>
         <div class="real"><img src="fotos/cafe-frutas.jpg" alt="Frutas do café da manhã" loading="lazy"></div>
         <div class="real"><img src="fotos/varanda.jpg" alt="Varanda com mesa e cadeiras ao lado das suítes" loading="lazy"></div>
@@ -884,7 +941,6 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
     var urls=[capa,].concat([].slice.call(s.querySelectorAll('.minis .img'))).map(function(el){return((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1]}).filter(Boolean);
     if(urls.length<2)return;
     var slides=urls.map(function(u,i){var d=document.createElement('div');d.className='slide'+(i===0?' ativo':'');d.style.backgroundImage="url('"+u+"')";capa.insertBefore(d,capa.firstChild);return d});
-    slides.reverse();
     var pts=document.createElement('div');pts.className='foto-pontos';capa.appendChild(pts);
     var atual=0;capa.dataset.atual=urls[0];
     function mostra(i){atual=(i+urls.length)%urls.length;slides.forEach(function(d,j){d.classList.toggle('ativo',j===atual)});[].forEach.call(pts.children,function(b,j){b.setAttribute('aria-current',j===atual?'true':'false')});capa.dataset.atual=urls[atual];}
