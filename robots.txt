@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pousadabeiramarpraia.com.br/sitemap.xml
