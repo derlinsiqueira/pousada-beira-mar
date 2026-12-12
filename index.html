@@ -459,6 +459,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .selo-video{position:absolute;top:12px;left:12px;z-index:3;background:rgba(9,24,38,.6);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .foto-pontos .pt-video{background:rgba(242,194,48,.75)}
 .foto-pontos .pt-video[aria-current="true"]{background:#F2C230}
+
+.form-suite{position:fixed;inset:0;z-index:60;background:rgba(9,24,38,.6);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.form-suite[hidden]{display:none}
+.fs-caixa{position:relative;background:#fff;border-radius:24px;padding:26px 24px 22px;width:min(520px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.fs-caixa h2{font-size:1.6rem}
+.fs-sub{color:var(--suave);font-size:.95rem;margin-top:-6px}
+.fs-fechar{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);background:#fff;font-size:1.4rem;cursor:pointer;color:var(--tinta)}
+.fs-caixa .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fs-caixa label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);min-width:0}
+.fs-caixa label.larga{grid-column:1 / -1}
+.fs-caixa input,.fs-caixa select,.fs-caixa textarea{font:500 1rem var(--f-texto);color:var(--tinta);border:1px solid var(--linha);border-radius:12px;padding:11px 12px;background:var(--fundo);width:100%;min-width:0;min-height:46px;text-transform:none;letter-spacing:0;resize:vertical}
+.fs-caixa input:focus,.fs-caixa select:focus,.fs-caixa textarea:focus{outline:2px solid var(--mar-2);outline-offset:1px}
+.fs-caixa .btn{justify-content:center;width:100%}
+.fs-caixa small{font-size:.8rem;color:var(--suave);line-height:1.45}
 </style>
 </head>
 <body>
@@ -534,7 +548,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%201%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 1</a>
+            <a class="btn btn-zap" data-suite="1" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%201%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 1</a>
           </div>
         </article>
         <article class="suite" id="suite-2" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -546,7 +560,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%202%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 2</a>
+            <a class="btn btn-zap" data-suite="2" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%202%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 2</a>
           </div>
         </article>
         <article class="suite" id="suite-3" data-videos="fotos/suite3-video.mp4|fotos/suite3-video-capa.jpg|Vídeo da Suíte 3;fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -558,7 +572,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%203%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 3</a>
+            <a class="btn btn-zap" data-suite="3" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%203%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 3</a>
           </div>
         </article>
         <article class="suite sem-fotos" id="suite-4" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -570,7 +584,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%204%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 4</a>
+            <a class="btn btn-zap" data-suite="4" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%204%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 4</a>
           </div>
         </article>
         <article class="suite sem-fotos" id="suite-5" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -582,7 +596,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%205%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 5</a>
+            <a class="btn btn-zap" data-suite="5" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%205%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 5</a>
           </div>
         </article>
         <article class="suite sem-fotos" id="suite-6" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -594,7 +608,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 6</a>
+            <a class="btn btn-zap" data-suite="6" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 6</a>
           </div>
         </article>
         <article class="suite" id="suite-7" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
@@ -606,7 +620,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <ul class="lista lista-1">
               <li>1 cama de casal, 1 bicama e 2 camas de solteiro</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
-            <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%207%20(fam%C3%ADlia%20grande%2C%20at%C3%A9%206%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 7</a>
+            <a class="btn btn-zap" data-suite="7" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%207%20(fam%C3%ADlia%20grande%2C%20at%C3%A9%206%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 7</a>
           </div>
         </article>
       </div>
@@ -804,7 +818,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <details><summary>A pousada fica mesmo de frente para a praia?</summary><p>Sim. Estamos a menos de 20 metros da areia da Praia da Enseada, no Centro de Bertioga.</p></details>
         <details><summary>O café da manhã está incluso?</summary><p>Servimos café da manhã feito na pousada. As condições de cada tarifa são informadas na reserva: <a class="link-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20se%20o%20caf%C3%A9%20da%20manh%C3%A3%20est%C3%A1%20incluso%20na%20di%C3%A1ria." target="_blank" rel="noopener">confirme pelo WhatsApp</a>.</p></details>
         <details><summary>Tem estacionamento?</summary><p>Sim, estacionamento privativo e grátis para hóspedes.</p></details>
-        <details><summary>Dá para hospedar família grande ou grupo de amigos?</summary><p>Sim. A Suíte 6 acomoda até 4 pessoas e reservamos mais suítes para o grupo ficar junto. Chame no WhatsApp com o número de pessoas.</p></details>
+        <details><summary>Dá para hospedar família grande ou grupo de amigos?</summary><p>Sim. A Suíte 7 acomoda até 6 pessoas, e dá para reservar mais de uma suíte para o grupo ficar junto. Chame no WhatsApp com o número de pessoas.</p></details>
         <details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in das 14h às 22h e check-out das 7h às 12h.</p></details>
         <details><summary>Vocês têm pacote para o Réveillon?</summary><p>Sim, temos o pacote Virada do Ano com o pé na areia. Valores e datas pelo WhatsApp.</p></details>
       </div>
@@ -999,6 +1013,71 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
       'Adultos: '+f.adultos.value+' · Crianças: '+f.criancas.value+
       (f.suite.value?'\nSuíte: '+f.suite.value:'');
     window.open('https://wa.me/5513996747219?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
+<div class="form-suite" id="form-suite" hidden role="dialog" aria-modal="true" aria-labelledby="fs-titulo">
+  <form class="fs-caixa" novalidate>
+    <button type="button" class="fs-fechar" aria-label="Fechar">×</button>
+    <span class="rotulo">Consultar disponibilidade</span>
+    <h2 id="fs-titulo">Suíte</h2>
+    <p class="fs-sub"></p>
+    <div class="campos">
+      <label>Chegada<input type="date" name="chegada" required></label>
+      <label>Saída<input type="date" name="saida" required></label>
+      <label class="larga">Horário previsto de chegada<select name="hora">
+        <option>Entre 14h e 16h</option><option>Entre 16h e 18h</option><option>Entre 18h e 20h</option><option>Entre 20h e 22h</option>
+        <option>Depois das 22h (combinar com a pousada)</option><option>Quero entrar antes das 14h (consultar)</option><option>Ainda não sei</option>
+      </select></label>
+      <label>Adultos<select name="adultos"></select></label>
+      <label>Crianças<select name="criancas"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="larga">Idade das crianças<input type="text" name="idades" placeholder="Ex.: 3 e 8 anos" autocomplete="off"></label>
+      <label class="larga">Seu nome<input type="text" name="nome" placeholder="Como podemos te chamar" autocomplete="given-name"></label>
+      <label class="larga">Observações<textarea name="obs" rows="2" placeholder="Ex.: vou levar pet, preciso sair mais tarde, aniversário…"></textarea></label>
+    </div>
+    <p class="reserva-erro" role="alert" hidden></p>
+    <button type="submit" class="btn btn-zap"><svg class="ico-zap"><use href="#zap"/></svg>Enviar pelo WhatsApp</button>
+    <small>Você confere a mensagem no WhatsApp antes de enviar. A pousada responde com valores e disponibilidade.</small>
+  </form>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('form-suite');if(!m)return;
+  var f=m.querySelector('form'),tit=m.querySelector('#fs-titulo'),sub=m.querySelector('.fs-sub'),erro=f.querySelector('.reserva-erro'),volta=null,suite=null;
+  var info={};
+  document.querySelectorAll('.suite').forEach(function(s){var b=s.querySelector('[data-suite]');if(!b)return;var n=b.getAttribute('data-suite');var tipo=(s.querySelector('h3 small')||{}).textContent||'';var max=parseInt(((s.querySelector('.etq-pessoas')||{}).textContent||'').replace(/\D+/g,''))||4;var camas=(s.querySelector('.lista li')||{}).textContent||'';info[n]={tipo:tipo,max:max,camas:camas};
+    b.addEventListener('click',function(e){e.preventDefault();abre(n,b)});});
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function br(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  var hoje=new Date();f.chegada.min=iso(hoje);f.saida.min=iso(new Date(hoje.getTime()+864e5));
+  f.chegada.addEventListener('change',function(){if(!f.chegada.value)return;var m2=iso(new Date(new Date(f.chegada.value+'T12:00').getTime()+864e5));f.saida.min=m2;if(!f.saida.value||f.saida.value<=f.chegada.value)f.saida.value=m2;});
+  // aproveita as datas que a pessoa já escolheu na caixa do topo
+  function copiaTopo(){var r=document.getElementById('reserva');if(!r)return;if(r.chegada.value&&!f.chegada.value)f.chegada.value=r.chegada.value;if(r.saida.value&&!f.saida.value)f.saida.value=r.saida.value;}
+  function abre(n,origem){
+    suite=n;volta=origem;var i=info[n];
+    tit.textContent='Suíte '+n+(i.tipo?' · '+i.tipo.toLowerCase():'');
+    sub.textContent=i.camas+' · até '+i.max+' pessoas';
+    var sel=f.adultos,atual=sel.value||'2';sel.innerHTML='';for(var k=1;k<=i.max;k++){var o=document.createElement('option');o.textContent=k;sel.appendChild(o)}sel.value=Math.min(+atual,i.max);
+    copiaTopo();erro.hidden=true;m.hidden=false;document.body.style.overflow='hidden';
+    setTimeout(function(){f.chegada.focus()},50);
+  }
+  function fecha(){m.hidden=true;document.body.style.overflow='';if(volta)volta.focus();}
+  m.querySelector('.fs-fechar').addEventListener('click',fecha);
+  m.addEventListener('click',function(e){if(e.target===m)fecha()});
+  document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')fecha()});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();erro.hidden=true;
+    if(!f.chegada.value||!f.saida.value){erro.textContent='Escolha a data de chegada e a de saída.';erro.hidden=false;return;}
+    if(f.saida.value<=f.chegada.value){erro.textContent='A saída precisa ser depois da chegada.';erro.hidden=false;return;}
+    var tot=(+f.adultos.value)+(+f.criancas.value);if(tot>info[suite].max){erro.textContent='A Suíte '+suite+' recebe até '+info[suite].max+' pessoas. Escolha outra suíte ou fale com a pousada.';erro.hidden=false;return;}
+    var n=Math.round((new Date(f.saida.value+'T12:00')-new Date(f.chegada.value+'T12:00'))/864e5);
+    var L=['Olá! Vi o site e quero consultar a Suíte '+suite+' ('+info[suite].tipo.toLowerCase()+').',
+      'Chegada: '+br(f.chegada.value),'Saída: '+br(f.saida.value)+' ('+n+(n===1?' noite':' noites')+')',
+      'Horário previsto de chegada: '+f.hora.value,
+      'Adultos: '+f.adultos.value+' · Crianças: '+f.criancas.value+(f.criancas.value!=='0'&&f.idades.value.trim()?' ('+f.idades.value.trim()+')':'')];
+    if(f.obs.value.trim())L.push('Observações: '+f.obs.value.trim());
+    if(f.nome.value.trim())L.push('Meu nome é '+f.nome.value.trim()+'.');
+    window.open('https://wa.me/5513996747219?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
   });
 })();
 </script>
