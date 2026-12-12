@@ -365,7 +365,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 }
 
 /* suítes em carrossel no celular */
-.carrossel-ctl{display:none}
+.carrossel-ctl{display:none;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px}
+.carrossel-ctl .pontos{display:flex;gap:8px;flex-wrap:wrap}
+.carrossel-ctl .pontos button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--linha);cursor:pointer;transition:width .2s,background .2s}
+.carrossel-ctl .pontos button[aria-current="true"]{width:24px;border-radius:6px;background:var(--mar)}
+.carrossel-ctl .setas{display:flex;gap:8px}
+.carrossel-ctl .setas button{width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--tinta);font-size:1.3rem;cursor:pointer}
+.carrossel-ctl .setas button:disabled{opacity:.35;cursor:default}
+.carrossel-ctl .dica{font-size:.85rem;color:var(--suave);flex:1}
 @media (max-width:960px){
   .suites-3{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 8px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .suites-3::-webkit-scrollbar{display:none}
@@ -379,6 +386,65 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   .carrossel-ctl .setas button:disabled{opacity:.35;cursor:default}
   .carrossel-ctl .dica{font-size:.85rem;color:var(--suave);flex:1}
 }
+
+/* topo com vídeo */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#14324a center/cover no-repeat url('fotos/video-capa.jpg');padding-block:72px 84px;min-height:min(90vh,780px);display:flex;align-items:center}
+.hero > .wrap{position:relative;z-index:2;width:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,24,38,.82) 0%,rgba(9,24,38,.55) 50%,rgba(9,24,38,.25) 100%),linear-gradient(0deg,rgba(9,24,38,.45),transparent 35%)}
+.hero .rotulo{color:#F2C230}
+.hero h1{color:#fff}
+.hero h1 em{color:#9FD4F7}
+.hero .sub{color:rgba(255,255,255,.9)}
+.hero .btn-claro{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.hero .btn-claro:hover{background:rgba(255,255,255,.22)}
+.hero .provas div{background:rgba(255,255,255,.94)}
+.hero-pausa{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:18px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(9,24,38,.4);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.hero-pausa svg{width:16px;height:16px}
+.hero-pausa .i-play{display:none}
+.hero-pausa[aria-pressed="true"] .i-play{display:block}
+.hero-pausa[aria-pressed="true"] .i-pausa{display:none}
+.reserva{background:#fff;color:var(--tinta);border-radius:24px;padding:24px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px}
+.reserva-cab{display:flex;flex-direction:column;gap:4px}
+.reserva h2{font-size:1.5rem}
+.nota-bk{font-size:.85rem;color:var(--suave)}
+.nota-bk b{color:var(--mar);font-family:var(--f-titulo);font-size:1.05rem}
+.reserva .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.reserva label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);min-width:0}
+.reserva label.larga{grid-column:1 / -1}
+.reserva input,.reserva select{font:500 1rem var(--f-texto);color:var(--tinta);border:1px solid var(--linha);border-radius:12px;padding:11px 12px;background:var(--fundo);width:100%;min-width:0;min-height:46px;text-transform:none;letter-spacing:0}
+.reserva input:focus,.reserva select:focus{outline:2px solid var(--mar-2);outline-offset:1px}
+.reserva .btn{justify-content:center;width:100%}
+.reserva small{font-size:.8rem;color:var(--suave);line-height:1.45}
+.reserva-erro{color:#B3261E;font-size:.9rem;font-weight:600}
+@media (max-width:960px){
+  .hero{min-height:0;padding-block:48px 64px}
+  .hero > .wrap{grid-template-columns:1fr}
+  .hero::after{background:linear-gradient(180deg,rgba(9,24,38,.78) 0%,rgba(9,24,38,.6) 55%,rgba(9,24,38,.75) 100%)}
+  .hero-pausa{top:14px;bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* galeria em carrossel */
+.galeria{display:flex;grid-template-columns:none;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 8px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px));scrollbar-width:none;overscroll-behavior-x:contain}
+.galeria::-webkit-scrollbar{display:none}
+.galeria .real{flex:0 0 clamp(250px,27vw,340px);height:clamp(340px,34vw,440px);grid-row:auto;scroll-snap-align:start;border-radius:20px}
+.galeria .real img{transition:transform .5s}
+.galeria .real:hover img{transform:scale(1.04)}
+.ctl-galeria{display:flex}
+@media (max-width:560px){.galeria .real{flex-basis:78%;height:380px}}
+
+/* fotos passando dentro de cada suíte */
+.suite > .img{overflow:hidden}
+.suite > .img .slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s ease;border-radius:inherit}
+.suite > .img .slide.ativo{opacity:1}
+.suite > .img::before{z-index:1}
+.suite > .img > span{z-index:2}
+.foto-pontos{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;justify-content:center;gap:6px}
+.foto-pontos button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.foto-pontos button[aria-current="true"]{background:#fff;width:20px;border-radius:5px}
+.suite > .img > span{margin-bottom:14px}
+@media (max-width:480px){.topo-acoes .btn-zap{display:none}.ctl-galeria .dica{display:none}.ctl-galeria .pontos{gap:5px}.ctl-galeria .pontos button{width:7px;height:7px}.ctl-galeria .pontos button[aria-current="true"]{width:18px}}
 </style>
 </head>
 <body>
@@ -391,7 +457,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Pousada Beira Mar, início">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="8" fill="#F2C230"/><path d="M3 27c4 0 4-3 8.5-3s4.5 3 8.5 3 4-3 8.5-3 4.5 3 8.5 3" fill="none" stroke="#1E6FA8" stroke-width="3" stroke-linecap="round"/><path d="M3 33c4 0 4-3 8.5-3s4.5 3 8.5 3 4-3 8.5-3 4.5 3 8.5 3" fill="none" stroke="#2BAFC0" stroke-width="3" stroke-linecap="round"/></svg>
-      <span><b>Pousada Beira Mar</b><small>Bertioga · SP</small></span>
+      <span><b>Pousada Beira Mar Praia</b><small>Bertioga · SP</small></span>
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#cafe">Café da manhã</a><a href="#localizacao">Localização</a><a href="#avaliacoes">Avaliações</a><a href="bertioga.html">Bertioga</a><a class="so-cel sub" href="bertioga.html#festas">Calendário de eventos</a><a class="so-cel sub" href="bertioga.html#praias">Praias</a><a class="so-cel sub" href="bertioga.html#passeios">Passeios</a><a class="so-cel" href="#galeria">Galeria</a><a class="so-cel" href="#informacoes">Informações</a><a class="so-cel" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram</a>
@@ -402,6 +468,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <main id="inicio">
   <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="fotos/video-capa.jpg" aria-hidden="true" tabindex="-1"><source src="fotos/sinta-o-mar.mp4" type="video/mp4"></video>
+    <button type="button" class="hero-pausa" aria-label="Pausar vídeo de fundo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
     <div class="wrap">
       <div class="hero-texto">
         <span class="rotulo">Praia da Enseada · Bertioga</span>
@@ -417,9 +485,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <div><b>Grátis</b><span>estacionamento privativo e Wi-Fi</span></div>
         </div>
       </div>
-      <div class="foto-hero">
-        <img src="fotos/frente-pousada.jpg" alt="Fachada amarela da Pousada Beira Mar, com jardim, coqueiros, mesas e guarda-sol sob céu azul" width="1080" height="1350">
-        <div class="selo"><b>7,5</b><span>Nota geral no Booking<br>246 avaliações</span></div>
+      <form class="reserva" id="reserva" novalidate>
+        <div class="reserva-cab"><h2>Consulte sua data</h2><span class="nota-bk"><b>7,5</b> no Booking · 246 avaliações</span></div>
+        <div class="campos">
+          <label>Chegada<input type="date" name="chegada" required></label>
+          <label>Saída<input type="date" name="saida" required></label>
+          <label>Adultos<select name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Crianças<select name="criancas"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+          <label class="larga">Suíte<select name="suite"><option value="">Qualquer suíte</option><option>Suíte Casal</option><option>Suíte Família com beliche</option><option>Suíte Família com camas de solteiro</option></select></label>
+        </div>
+        <p class="reserva-erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn-zap"><svg class="ico-zap"><use href="#zap"/></svg>Consultar no WhatsApp</button>
+        <small>A pousada responde pelo WhatsApp com valores e disponibilidade. Nenhum pagamento é feito aqui.</small>
+      </form>
       </div>
     </div>
   </section>
@@ -432,7 +510,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <p>Três tipos de suíte, todas com banheiro privativo, ar-condicionado, TV e terraço. Valores variam por data: consulte pelo WhatsApp.</p>
       </div>
       <div class="carrossel-ctl" aria-label="Escolher suíte"><span class="dica">Arraste para o lado para ver as 3 suítes</span><div class="pontos"></div><div class="setas"><button type="button" class="c-ant" aria-label="Suíte anterior">‹</button><button type="button" class="c-prox" aria-label="Próxima suíte">›</button></div></div>
-      <div class="suites suites-3">
+      <div class="suites suites-3" data-auto="6000">
         <article class="suite">
           <div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte com cama de casal"><span>Suíte com cama de casal</span></div>
           <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite-casal-2.jpg')" role="img" aria-label="Suíte Casal"><span>Suíte Casal</span></div></div>
@@ -624,14 +702,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <p>Mais fotos, o nascer do sol do dia e as novidades estão no nosso Instagram.</p>
         <a class="btn btn-ig-grande" href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener"><svg class="ico-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Siga @pousadabeiramarpraia</a>
       </div>
-      <div class="galeria">
+      <div class="galeria" data-auto="3800">
         <div class="real"><img src="fotos/frente-pousada.jpg" alt="Jardim e fachada amarela da pousada" loading="lazy"></div>
-        <div class="img com-foto larga" style="background-image:url('fotos/por-do-sol.jpg')" role="img" aria-label="Sol na orla da Enseada"><span>Sol na orla da Enseada</span></div>
-        <div class="img com-foto" style="background-image:url('fotos/suite-casal.jpg')" role="img" aria-label="Suíte"><span>Suíte</span></div>
-        <div class="img com-foto" style="background-image:url('fotos/cafe-frutas.jpg')" role="img" aria-label="Frutas do café da manhã"><span>Frutas do café da manhã</span></div>
-        <div class="img g-lua"><span>Lua sobre o mar</span></div>
-        <div class="img com-foto" style="background-image:url('fotos/jardim.jpg')" role="img" aria-label="Jardim e área externa"><span>Jardim e área externa</span></div>
-        <div class="img com-foto" style="background-image:url('fotos/coqueiros.jpg');grid-column:1 / -1;background-position:center 35%" role="img" aria-label="Coqueiros na Praia da Enseada"><span>Coqueiros na Praia da Enseada</span></div>
+        <div class="real"><img src="fotos/praia-sol-4.jpg" alt="Céu dourado e reflexo do sol na Enseada" loading="lazy"></div>
+        <div class="real"><img src="fotos/suite-casal.jpg" alt="Suíte com cama de casal" loading="lazy"></div>
+        <div class="real"><img src="fotos/praia-sol-2.jpg" alt="Sol refletido na areia molhada da Enseada" loading="lazy"></div>
+        <div class="real"><img src="fotos/cafe-mesa.jpg" alt="Mesa do café da manhã" loading="lazy"></div>
+        <div class="real"><img src="fotos/jardim.jpg" alt="Jardim e área externa" loading="lazy"></div>
+        <div class="real"><img src="fotos/por-do-sol.jpg" alt="Sol entre os coqueiros na orla" loading="lazy"></div>
+        <div class="real"><img src="fotos/suite-familia.jpg" alt="Suíte Família com beliche" loading="lazy"></div>
+        <div class="real"><img src="fotos/praia-sol-3.jpg" alt="Luz do sol desenhando a areia da praia" loading="lazy"></div>
+        <div class="real"><img src="fotos/cafe-frutas.jpg" alt="Frutas do café da manhã" loading="lazy"></div>
+        <div class="real"><img src="fotos/varanda.jpg" alt="Varanda com mesa e cadeiras ao lado das suítes" loading="lazy"></div>
+        <div class="real"><img src="fotos/praia-sol-1.jpg" alt="Sol nascendo sobre a Praia da Enseada" loading="lazy"></div>
+        <div class="real"><img src="fotos/coqueiros.jpg" alt="Coqueiros na Praia da Enseada" loading="lazy"></div>
+      </div>
+      <div class="carrossel-ctl ctl-galeria" aria-label="Navegar pelas fotos"><span class="dica">Arraste ou toque na foto para ampliar</span><div class="pontos"></div><div class="setas"><button type="button" class="c-ant" aria-label="Foto anterior">‹</button><button type="button" class="c-prox" aria-label="Próxima foto">›</button></div></div>
       </div>
     </div>
   </section>
@@ -683,7 +769,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </main>
 
 <footer>
-  <div class="wrap"><span>Pousada Beira Mar · Bertioga, SP · <a href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram @pousadabeiramarpraia</a></span><span>Av. Tomé de Souza, 1191 · Centro · 11250-261</span></div>
+  <div class="wrap"><span>Pousada Beira Mar Praia · Bertioga, SP · <a href="https://www.instagram.com/pousadabeiramarpraia/" target="_blank" rel="noopener">Instagram @pousadabeiramarpraia</a></span><span>Av. Tomé de Souza, 1191 · Centro · 11250-261</span></div>
 </footer>
 
 <a class="flutua" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp" style="color:#fff"><svg><use href="#zap"/></svg></a>
@@ -765,14 +851,80 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
 })();
 </script>
 <script>
+/* carrossel: suítes (celular) e galeria, com passagem automática */
 (function(){
-  var lista=document.querySelector('.suites-3'),ctl=document.querySelector('.carrossel-ctl');if(!lista||!ctl)return;
-  var cards=[].slice.call(lista.children),pontos=ctl.querySelector('.pontos'),ant=ctl.querySelector('.c-ant'),prox=ctl.querySelector('.c-prox'),atual=0;
-  cards.forEach(function(c,i){var p=document.createElement('button');p.type='button';p.setAttribute('aria-label','Ver '+(c.querySelector('h3')||{}).textContent);p.addEventListener('click',function(){vai(i)});pontos.appendChild(p);});
-  function vai(i){i=Math.max(0,Math.min(cards.length-1,i));lista.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});}
-  function marca(){var x=lista.scrollLeft,m=0,d=1e9;cards.forEach(function(c,i){var dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;m=i}});if(lista.scrollLeft+lista.clientWidth>=lista.scrollWidth-4)m=cards.length-1;atual=m;[].forEach.call(pontos.children,function(p,i){p.setAttribute('aria-current',i===m?'true':'false')});ant.disabled=m===0;prox.disabled=m===cards.length-1;}
-  ant.addEventListener('click',function(){vai(atual-1)});prox.addEventListener('click',function(){vai(atual+1)});
-  var tm;lista.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(marca,60)},{passive:true});window.addEventListener('resize',marca);marca();
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function monta(lista,ctl){
+    if(!lista||!ctl)return;
+    var cards=[].slice.call(lista.children),pontos=ctl.querySelector('.pontos'),ant=ctl.querySelector('.c-ant'),prox=ctl.querySelector('.c-prox'),atual=0,parado=false,visivel=true;
+    cards.forEach(function(c,i){var p=document.createElement('button');p.type='button';var h=c.querySelector('h3'),im=c.querySelector('img');p.setAttribute('aria-label','Ver '+(h?h.textContent:(im?im.alt:'item '+(i+1))));p.addEventListener('click',function(){vai(i);para()});pontos.appendChild(p);});
+    function rola(){return lista.scrollWidth>lista.clientWidth+4}
+    function vai(i){if(i>=cards.length)i=0;if(i<0)i=0;lista.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});}
+    function marca(){var x=lista.scrollLeft,m=0,d=1e9;cards.forEach(function(c,i){var dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;m=i}});var fim=lista.scrollLeft+lista.clientWidth>=lista.scrollWidth-4;if(fim)m=cards.length-1;atual=m;[].forEach.call(pontos.children,function(p,i){p.setAttribute('aria-current',i===m?'true':'false')});ant.disabled=m===0;prox.disabled=false;ctl.style.visibility=rola()?'':'hidden';}
+    function para(){parado=true;clearTimeout(volta);volta=setTimeout(function(){parado=false},12000);}
+    var volta;
+    ant.addEventListener('click',function(){vai(Math.max(0,atual-1));para()});
+    prox.addEventListener('click',function(){var fim=lista.scrollLeft+lista.clientWidth>=lista.scrollWidth-4;vai(fim?0:atual+1);para()});
+    ['pointerdown','touchstart','wheel'].forEach(function(ev){lista.addEventListener(ev,para,{passive:true})});
+    lista.addEventListener('mouseenter',function(){parado=true});lista.addEventListener('mouseleave',function(){parado=false});
+    var tm;lista.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(marca,60)},{passive:true});window.addEventListener('resize',marca);marca();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visivel=es[0].isIntersecting}).observe(lista);
+    var ms=+lista.getAttribute('data-auto')||0;
+    if(ms&&!calmo)setInterval(function(){var z=document.getElementById('zoom');if(parado||!visivel||document.hidden||!rola()||(z&&!z.hidden))return;var fim=lista.scrollLeft+lista.clientWidth>=lista.scrollWidth-4;vai(fim?0:atual+1);},ms);
+  }
+  monta(document.querySelector('.suites-3'),document.querySelector('#suites .carrossel-ctl'));
+  monta(document.querySelector('.galeria'),document.querySelector('.ctl-galeria'));
+})();
+
+/* fotos passando dentro de cada suíte */
+(function(){
+  var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.suite').forEach(function(s,k){
+    var capa=s.querySelector(':scope > .img');if(!capa)return;
+    var urls=[capa,].concat([].slice.call(s.querySelectorAll('.minis .img'))).map(function(el){return((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1]}).filter(Boolean);
+    if(urls.length<2)return;
+    var slides=urls.map(function(u,i){var d=document.createElement('div');d.className='slide'+(i===0?' ativo':'');d.style.backgroundImage="url('"+u+"')";capa.insertBefore(d,capa.firstChild);return d});
+    slides.reverse();
+    var pts=document.createElement('div');pts.className='foto-pontos';capa.appendChild(pts);
+    var atual=0;capa.dataset.atual=urls[0];
+    function mostra(i){atual=(i+urls.length)%urls.length;slides.forEach(function(d,j){d.classList.toggle('ativo',j===atual)});[].forEach.call(pts.children,function(b,j){b.setAttribute('aria-current',j===atual?'true':'false')});capa.dataset.atual=urls[atual];}
+    urls.forEach(function(u,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.addEventListener('click',function(e){e.stopPropagation();mostra(i);parou=true});pts.appendChild(b)});
+    mostra(0);
+    var parou=false;
+    var x0=null;capa.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    capa.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){mostra(atual+(dx<0?1:-1));parou=true;}x0=null},{passive:true});
+    if(!calmo)setTimeout(function(){setInterval(function(){if(!parou&&!document.hidden)mostra(atual+1)},4500)},k*1500);
+  });
+})();
+
+/* vídeo do topo: pausa, economia de dados e movimento reduzido */
+(function(){
+  var v=document.querySelector('.hero-video'),b=document.querySelector('.hero-pausa');if(!v||!b)return;
+  var c=navigator.connection,calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calmo||(c&&c.saveData)){v.removeAttribute('autoplay');v.pause();v.preload='none';b.hidden=true;return;}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  b.addEventListener('click',function(){if(v.paused){v.play();b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Pausar vídeo de fundo')}else{v.pause();b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Tocar vídeo de fundo')}});
+})();
+
+/* caixa de reserva: monta a mensagem e abre o WhatsApp */
+(function(){
+  var f=document.getElementById('reserva');if(!f)return;
+  var ch=f.chegada,sa=f.saida,erro=f.querySelector('.reserva-erro');
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  var hoje=new Date();ch.min=iso(hoje);sa.min=iso(new Date(hoje.getTime()+864e5));
+  ch.addEventListener('change',function(){if(!ch.value)return;var d=new Date(ch.value+'T12:00');var m=iso(new Date(d.getTime()+864e5));sa.min=m;if(!sa.value||sa.value<=ch.value)sa.value=m;});
+  function br(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();erro.hidden=true;
+    if(!ch.value||!sa.value){erro.textContent='Escolha a data de chegada e a de saída.';erro.hidden=false;return;}
+    if(sa.value<=ch.value){erro.textContent='A saída precisa ser depois da chegada.';erro.hidden=false;return;}
+    var n=Math.round((new Date(sa.value+'T12:00')-new Date(ch.value+'T12:00'))/864e5);
+    var txt='Olá! Vi o site e quero consultar disponibilidade:\n'+
+      'Chegada: '+br(ch.value)+'\n'+'Saída: '+br(sa.value)+' ('+n+(n===1?' noite':' noites')+')\n'+
+      'Adultos: '+f.adultos.value+' · Crianças: '+f.criancas.value+
+      (f.suite.value?'\nSuíte: '+f.suite.value:'');
+    window.open('https://wa.me/5513996747219?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
 })();
 </script>
 <div class="video-mar" id="video-mar" hidden role="dialog" aria-modal="true" aria-label="Vídeo do mar">
@@ -813,8 +965,8 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
   function fecha(){z.hidden=true;document.body.style.overflow='';if(ultimo)ultimo.focus();}
   itens.forEach(function(el,i){
     el.setAttribute('tabindex','0');
-    el.addEventListener('click',function(){abre(i)});
-    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(i)}});
+    el.addEventListener('click',function(){if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)}});
   });
   z.querySelector('.z-fechar').addEventListener('click',fecha);
   z.querySelector('.z-ant').addEventListener('click',function(e){e.stopPropagation();mostra(atual-1)});
