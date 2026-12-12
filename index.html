@@ -454,6 +454,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .suite.sem-fotos > .img::before{background:linear-gradient(180deg,rgba(9,24,38,.05) 30%,rgba(9,24,38,.6))}
 @media (max-width:960px){.suites-3{margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 8px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px));gap:14px}.suites-3 .suite{flex:0 0 min(86%,440px)}}
 @media (max-width:480px){#suites .carrossel-ctl .dica{display:none}}
+
+.suite > .img .slide-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.selo-video{position:absolute;top:12px;left:12px;z-index:3;background:rgba(9,24,38,.6);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.foto-pontos .pt-video{background:rgba(242,194,48,.75)}
+.foto-pontos .pt-video[aria-current="true"]{background:#F2C230}
 </style>
 </head>
 <body>
@@ -516,90 +521,90 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="cab">
         <span class="rotulo">Suítes</span>
         <h2>Sete suítes, para casal e família.</h2>
-        <p>Sete suítes, para casal ou família, todas com banheiro privativo, ar-condicionado e TV. Valores variam por data: consulte pelo WhatsApp.</p>
+        <p>Sete suítes, para casal ou família, todas com banheiro privativo, ar-condicionado, TV e Wi-Fi. Valores variam por data: consulte pelo WhatsApp.</p>
       </div>
       <div class="carrossel-ctl" aria-label="Escolher suíte"><span class="dica">Arraste para o lado para ver as 7 suítes</span><div class="pontos"></div><div class="setas"><button type="button" class="c-ant" aria-label="Suíte anterior">‹</button><button type="button" class="c-prox" aria-label="Próxima suíte">›</button></div></div>
       <div class="suites suites-3" data-auto="6000">
-        <article class="suite" id="suite-1">
+        <article class="suite" id="suite-1" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/suite1-a.jpg')" role="img" aria-label="Suíte 1"><span>Suíte 1</span></div>
           <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite1-b.jpg')" role="img" aria-label="Suíte 1"><span>Suíte 1</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 2 pessoas</span>
             <h3>Suíte 1 <small>Casal</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%201%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 1</a>
           </div>
         </article>
-        <article class="suite" id="suite-2">
+        <article class="suite" id="suite-2" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/suite2-a.jpg')" role="img" aria-label="Suíte 2"><span>Suíte 2</span></div>
           <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite2-b.jpg')" role="img" aria-label="Suíte 2"><span>Suíte 2</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 2 pessoas</span>
             <h3>Suíte 2 <small>Casal</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%202%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 2</a>
           </div>
         </article>
-        <article class="suite" id="suite-3">
+        <article class="suite" id="suite-3" data-videos="fotos/suite3-video.mp4|fotos/suite3-video-capa.jpg|Vídeo da Suíte 3;fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/suite3-a.jpg')" role="img" aria-label="Suíte 3"><span>Suíte 3</span></div>
           <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite3-b.jpg')" role="img" aria-label="Suíte 3"><span>Suíte 3</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 4 pessoas</span>
             <h3>Suíte 3 <small>Família</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%203%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 3</a>
           </div>
         </article>
-        <article class="suite sem-fotos" id="suite-4">
+        <article class="suite sem-fotos" id="suite-4" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 4 em breve"><span>Banheiro padrão · fotos da Suíte 4 em breve</span></div>
           <div class="minis minis-2"></div>
           <div class="corpo">
             <span class="etq-pessoas">até 4 pessoas</span>
             <h3>Suíte 4 <small>Família</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%204%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 4</a>
           </div>
         </article>
-        <article class="suite sem-fotos" id="suite-5">
+        <article class="suite sem-fotos" id="suite-5" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 5 em breve"><span>Banheiro padrão · fotos da Suíte 5 em breve</span></div>
           <div class="minis minis-2"></div>
           <div class="corpo">
             <span class="etq-pessoas">até 2 pessoas</span>
             <h3>Suíte 5 <small>Casal</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%205%20(casal%2C%20at%C3%A9%202%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 5</a>
           </div>
         </article>
-        <article class="suite sem-fotos" id="suite-6">
+        <article class="suite sem-fotos" id="suite-6" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro padrão · fotos da Suíte 6 em breve"><span>Banheiro padrão · fotos da Suíte 6 em breve</span></div>
           <div class="minis minis-2"></div>
           <div class="corpo">
             <span class="etq-pessoas">até 4 pessoas</span>
             <h3>Suíte 6 <small>Família</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal e 1 bicama</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%206%20(fam%C3%ADlia%2C%20at%C3%A9%204%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 6</a>
           </div>
         </article>
-        <article class="suite" id="suite-7">
+        <article class="suite" id="suite-7" data-videos="fotos/entrada.mp4|fotos/entrada-capa.jpg|Vídeo da pousada">
           <div class="img com-foto" style="background-image:url('fotos/suite7-a.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div>
           <div class="minis minis-2"><div class="img com-foto" style="background-image:url('fotos/suite7-b.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div><div class="img com-foto" style="background-image:url('fotos/suite7-c.jpg')" role="img" aria-label="Suíte 7"><span>Suíte 7</span></div><div class="img com-foto" style="background-image:url('fotos/banheiro.jpg')" role="img" aria-label="Banheiro privativo"><span>Banheiro privativo</span></div></div>
           <div class="corpo">
             <span class="etq-pessoas">até 6 pessoas</span>
             <h3>Suíte 7 <small>Família grande</small></h3>
             <ul class="lista lista-1">
-              <li>1 cama de casal, 1 bicama e 2 camas de solteiro</li><li>Banheiro privativo</li><li>Ar-condicionado e TV</li>
+              <li>1 cama de casal, 1 bicama e 2 camas de solteiro</li><li>Banheiro privativo</li><li>Ar-condicionado</li><li>TV e Wi-Fi grátis</li>
             </ul>
             <a class="btn btn-zap" href="https://wa.me/5513996747219?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20consultar%20disponibilidade%20para%20a%20Su%C3%ADte%207%20(fam%C3%ADlia%20grande%2C%20at%C3%A9%206%20pessoas)." target="_blank" rel="noopener"><svg class="ico-zap"><use href="#zap"/></svg>Consultar a Suíte 7</a>
           </div>
@@ -933,23 +938,37 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
   monta(document.querySelector('.galeria'),document.querySelector('.ctl-galeria'));
 })();
 
-/* fotos passando dentro de cada suíte */
+/* fotos e vídeos passando dentro de cada suíte */
 (function(){
   var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.suite').forEach(function(s,k){
     var capa=s.querySelector(':scope > .img');if(!capa)return;
-    var urls=[capa,].concat([].slice.call(s.querySelectorAll('.minis .img'))).map(function(el){return((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1]}).filter(Boolean);
-    if(urls.length<2)return;
-    var slides=urls.map(function(u,i){var d=document.createElement('div');d.className='slide'+(i===0?' ativo':'');d.style.backgroundImage="url('"+u+"')";capa.insertBefore(d,capa.firstChild);return d});
+    var leg=capa.querySelector('span');
+    var itens=[capa].concat([].slice.call(s.querySelectorAll('.minis .img'))).map(function(el){var u=((el.style.backgroundImage||'').match(/url\(["']?([^"')]+)/)||[])[1];return u?{u:u,leg:el.getAttribute('aria-label')}:null}).filter(Boolean);
+    itens[0].leg=leg?leg.textContent:itens[0].leg;
+    (s.getAttribute('data-videos')||'').split(';').filter(Boolean).forEach(function(x){var p=x.split('|');itens.push({video:p[0],u:p[1],leg:p[2]})});
+    if(itens.length<2)return;
+    var slides=itens.map(function(it,i){
+      var d=document.createElement('div');d.className='slide'+(it.video?' slide-video':'');d.style.backgroundImage="url('"+it.u+"')";
+      if(it.video){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=it.u;v.src=it.video;d.appendChild(v);var sel=document.createElement('b');sel.className='selo-video';sel.textContent='▶ Vídeo';d.appendChild(sel);it.el=v;
+        v.addEventListener('ended',function(){if(!parou)mostra(atual+1)});}
+      capa.insertBefore(d,leg||capa.firstChild);return d});
     var pts=document.createElement('div');pts.className='foto-pontos';capa.appendChild(pts);
-    var atual=0;capa.dataset.atual=urls[0];
-    function mostra(i){atual=(i+urls.length)%urls.length;slides.forEach(function(d,j){d.classList.toggle('ativo',j===atual)});[].forEach.call(pts.children,function(b,j){b.setAttribute('aria-current',j===atual?'true':'false')});capa.dataset.atual=urls[atual];}
-    urls.forEach(function(u,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.addEventListener('click',function(e){e.stopPropagation();mostra(i);parou=true});pts.appendChild(b)});
+    var atual=0,parou=false;
+    function mostra(i){
+      atual=(i+itens.length)%itens.length;
+      slides.forEach(function(d,j){d.classList.toggle('ativo',j===atual)});
+      [].forEach.call(pts.children,function(b,j){b.setAttribute('aria-current',j===atual?'true':'false')});
+      itens.forEach(function(it,j){if(it.el){if(j===atual){var p=it.el.play();if(p&&p.catch)p.catch(function(){})}else{it.el.pause();try{it.el.currentTime=0}catch(e){}}}});
+      var it=itens[atual];
+      if(it.video){capa.dataset.video=it.video;capa.dataset.poster=it.u;delete capa.dataset.atual;}else{delete capa.dataset.video;capa.dataset.atual=it.u;}
+      if(leg)leg.textContent=it.leg||'';
+    }
+    itens.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',it.video?it.leg:'Foto '+(i+1));if(it.video)b.className='pt-video';b.addEventListener('click',function(e){e.stopPropagation();mostra(i);parou=true});pts.appendChild(b)});
     mostra(0);
-    var parou=false;
     var x0=null;capa.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
     capa.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){mostra(atual+(dx<0?1:-1));parou=true;}x0=null},{passive:true});
-    if(!calmo)setTimeout(function(){setInterval(function(){if(!parou&&!document.hidden)mostra(atual+1)},4500)},k*1500);
+    if(!calmo)setTimeout(function(){setInterval(function(){if(parou||document.hidden)return;var it=itens[atual];if(it.el&&!it.el.paused&&!it.el.ended)return;mostra(atual+1)},4500)},k*1500);
   });
 })();
 
@@ -983,17 +1002,17 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
   });
 })();
 </script>
-<div class="video-mar" id="video-mar" hidden role="dialog" aria-modal="true" aria-label="Vídeo do mar">
+<div class="video-mar" id="video-mar" hidden role="dialog" aria-modal="true" aria-label="Vídeo">
   <video id="video-mar-v" src="fotos/sinta-o-mar.mp4" poster="fotos/praia-sol-4.jpg" controls playsinline preload="none"></video>
   <button type="button" class="v-fechar" aria-label="Fechar vídeo">×</button>
 </div>
 <script>
 (function(){
-  var b=document.getElementById('abrir-video'),m=document.getElementById('video-mar'),v=document.getElementById('video-mar-v');
-  if(!b||!m||!v) return;
-  function abre(){m.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});m.querySelector('.v-fechar').focus();}
-  function fecha(){v.pause();m.hidden=true;document.body.style.overflow='';b.focus();}
-  b.addEventListener('click',abre);
+  var b=document.getElementById('abrir-video'),m=document.getElementById('video-mar'),v=document.getElementById('video-mar-v'),volta=null;
+  if(!m||!v) return;
+  window.abreVideo=function(src,poster,origem){volta=origem||document.activeElement;if(src&&v.getAttribute('src')!==src){v.src=src;}if(poster)v.poster=poster;m.hidden=false;document.body.style.overflow='hidden';v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});m.querySelector('.v-fechar').focus();};
+  function fecha(){v.pause();m.hidden=true;document.body.style.overflow='';if(volta&&volta.focus)volta.focus();}
+  if(b)b.addEventListener('click',function(){abreVideo('fotos/sinta-o-mar.mp4','fotos/praia-sol-4.jpg',b)});
   m.querySelector('.v-fechar').addEventListener('click',fecha);
   m.addEventListener('click',function(e){if(e.target===m)fecha()});
   document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')fecha()});
@@ -1021,8 +1040,8 @@ function selecionar(el){var r=document.createRange();r.selectNodeContents(el);va
   function fecha(){z.hidden=true;document.body.style.overflow='';if(ultimo)ultimo.focus();}
   itens.forEach(function(el,i){
     el.setAttribute('tabindex','0');
-    el.addEventListener('click',function(){if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)});
-    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)}});
+    el.addEventListener('click',function(){if(el.dataset.video&&window.abreVideo){abreVideo(el.dataset.video,el.dataset.poster,el);return;}if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(el.dataset.video&&window.abreVideo){abreVideo(el.dataset.video,el.dataset.poster,el);return;}if(el.dataset.atual)fotos[i].src=el.dataset.atual;abre(i)}});
   });
   z.querySelector('.z-fechar').addEventListener('click',fecha);
   z.querySelector('.z-ant').addEventListener('click',function(e){e.stopPropagation();mostra(atual-1)});
