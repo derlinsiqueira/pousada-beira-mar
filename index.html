@@ -628,6 +628,61 @@ document.querySelectorAll('.copiar').forEach(function(b){
 });
 function selecionar(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
 </script>
+<!-- Som do mar: ondas geradas pelo navegador (Web Audio), sem arquivo de áudio. Só toca quando a pessoa aperta o botão. -->
+<style>
+.som-mar{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:var(--tinta);border-radius:999px;padding:10px 16px 10px 12px;font:600 .9rem var(--f-texto);cursor:pointer;box-shadow:0 10px 24px -12px rgba(20,50,74,.45)}
+.som-mar:hover{border-color:var(--mar-2)}
+.som-mar svg{width:22px;height:22px;color:var(--mar);flex:none}
+.som-mar .barras{display:none;gap:2px;align-items:flex-end;height:14px}
+.som-mar .barras i{width:3px;background:var(--mar-2);border-radius:2px;animation:onda 1.2s ease-in-out infinite}
+.som-mar .barras i:nth-child(2){animation-delay:.2s}.som-mar .barras i:nth-child(3){animation-delay:.4s}
+.som-mar[aria-pressed="true"] .barras{display:inline-flex}
+@keyframes onda{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.som-mar .barras i{animation:none;height:10px}}
+</style>
+<button type="button" class="som-mar" id="som-mar" aria-pressed="false" title="Ouvir o som das ondas">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M4 9c1.5-3 4-5 7-5 2.5 0 4 1.5 4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <span class="rot">Som do mar</span>
+  <span class="barras" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<script>
+(function(){
+  var botao=document.getElementById('som-mar'); if(!botao) return;
+  var ctx=null, mestre=null, tocando=false;
+  function montar(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC();
+    // ruído marrom (grave e suave), 4 segundos em laço
+    var seg=4, buf=ctx.createBuffer(2, ctx.sampleRate*seg, ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=buf.getChannelData(c),ult=0;for(var i=0;i<d.length;i++){var b=Math.random()*2-1;ult=(ult+0.02*b)/1.02;d[i]=ult*3.2;}}
+    mestre=ctx.createGain(); mestre.gain.value=0; mestre.connect(ctx.destination);
+    // duas camadas de onda com ritmos diferentes, para não soar repetido
+    [[0.085,0.55,420],[0.13,0.35,900]].forEach(function(cfg){
+      var fonte=ctx.createBufferSource(); fonte.buffer=buf; fonte.loop=true;
+      var filtro=ctx.createBiquadFilter(); filtro.type='lowpass'; filtro.frequency.value=cfg[2]; filtro.Q.value=0.6;
+      var vol=ctx.createGain(); vol.gain.value=cfg[1]*0.5;
+      var lfo=ctx.createOscillator(); lfo.frequency.value=cfg[0];
+      var prof=ctx.createGain(); prof.gain.value=cfg[1]*0.5; lfo.connect(prof); prof.connect(vol.gain);
+      var lfoF=ctx.createOscillator(); lfoF.frequency.value=cfg[0];
+      var profF=ctx.createGain(); profF.gain.value=cfg[2]*0.6; lfoF.connect(profF); profF.connect(filtro.frequency);
+      fonte.connect(filtro); filtro.connect(vol); vol.connect(mestre);
+      fonte.start(0, Math.random()*seg); lfo.start(); lfoF.start();
+    });
+    return true;
+  }
+  botao.addEventListener('click',function(){
+    if(!ctx && !montar()) return;
+    var agora=ctx.currentTime;
+    if(!tocando){ ctx.resume(); mestre.gain.cancelScheduledValues(agora); mestre.gain.setTargetAtTime(0.5,agora,0.6); }
+    else { mestre.gain.cancelScheduledValues(agora); mestre.gain.setTargetAtTime(0,agora,0.3); }
+    tocando=!tocando;
+    botao.setAttribute('aria-pressed',tocando?'true':'false');
+    botao.querySelector('.rot').textContent=tocando?'Desligar som':'Som do mar';
+  });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && tocando && ctx){ ctx.suspend(); } else if(!document.hidden && tocando && ctx){ ctx.resume(); } });
+})();
+</script>
+
 <figure class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <img id="zoom-img" alt="">
   <figcaption id="zoom-leg"></figcaption>
